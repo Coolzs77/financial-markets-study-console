@@ -1,1 +1,0 @@
-const i={syllabus_focus:"老师重点",course_ppt:"课堂课件",textbook_core:"配套教材",mock_synthesis:"考纲仿真"};function a(t,r,n=2,c=1){const o=new Set(t.map(e=>e.toUpperCase()).filter(Boolean)),s=new Set(r.map(e=>e.toUpperCase()).filter(Boolean));if(o.size===0||s.size===0)return 0;for(const e of o)if(!s.has(e))return 0;return o.size===s.size?n:c}export{i as Q,a as s};
