@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-paper="default" data-font="system" data-dark="false" data-hb-theme="hobonichi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 3 章 货币市场 · 金融市场学讲义</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../handbook-section.css" />
+<link rel="stylesheet" href="../handbook-themes.css" />
+<link rel="stylesheet" href="../handbook-annotations.css" />
+</head>
+<body>
+<div class="sec-wrap">
+  <div class="sec-shell" id="sec-shell">
+    <div class="sec-eyebrow">
+      <span class="sec-eyebrow-title">《金融市场学》零基础精讲</span>
+      <span class="sec-eyebrow-idx">4 / 10</span>
+    </div>
+    <header class="chapter-header" id="ch3">
+      <div class="chapter-kicker">Chapter 03 · 第 3 章（ch3 P1–P50）</div>
+      <h1 class="chapter-title">第 3 章 货币市场</h1>
+      <p class="chapter-lead">货币市场交易 1 年及以内的“准货币”短期批发工具。本章梳理七大子市场（同业拆借、回购、商业票据、银行承兑汇票、CD、短期国债、货币市场基金），重点拿下 Shibor 规则与国库券三种收益率计算。</p>
+      <nav class="chapter-outline" aria-label="本节目录">
+      <a href="#sec-3-1">03.1 货币市场总览</a>
+      <a href="#sec-3-2">03.2 同业拆借与 Shibor</a>
+      <a href="#sec-3-3">03.3 回购市场</a>
+      <a href="#sec-3-4">03.4–3.6 票据、承兑汇票与 CD</a>
+      <a href="#sec-3-7">03.7–3.8 短期国债三种收益率与对比</a>
+      <a href="#ch3-examples">例题与术语精讲</a>
+      </nav>
+    </header>
+    <details class="hl-legend">
+  <summary>十色语义高亮图例（点击展开）</summary>
+  <div class="hl-legend-grid">
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-yellow">必背结论</span>核心得分词</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-blue">核心概念</span>市场与术语</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-red">易错红线</span>否定/陷阱</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-green">成立条件</span>优势/前提</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-purple">例题答案</span>最终数值</div>
+    <div class="hl-legend-item"><span class="hl-fg-blue">■</span> 理论/方法名</div>
+    <div class="hl-legend-item"><span class="hl-fg-teal">■</span> 核心变量</div>
+    <div class="hl-legend-item"><span class="hl-fg-green">■</span> 关键市场/指标</div>
+    <div class="hl-legend-item"><span class="hl-fg-orange">■</span> 功能与传导</div>
+    <div class="hl-legend-item"><span class="hl-fg-magenta">■</span> 对比辨析</div>
+  </div>
+</details>
+    <div class="sec-body">
+      
+<div class="part-marker"><span>第一部分 · 正文精讲</span></div>
+
+<section class="chapter-sec" id="sec-3-1">
+  <div class="sec-head"><span class="sec-num">03.1</span><h2>货币市场的特征与参与目的</h2></div>
+  <p><span class="hl-bg-blue">货币市场</span>交易对象期限在 <strong>1 年及 1 年以下</strong>（多小于 120 天），<span class="hl-bg-red">违约风险</span>低、<span class="hl-bg-green">流动性强</span>、单笔面额大（批发市场），通常无固定交易场所。参与者投资货币市场<strong>并非为了追求高收益</strong>，而是降低闲置现金和活期存款的机会成本。</p>
+</section>
+
+<section class="chapter-sec" id="sec-3-2">
+  <div class="sec-head"><span class="sec-num">03.2</span><h2>同业拆借市场与 Shibor 算法</h2></div>
+  <p>同业拆借因<strong>存款准备金政策</strong>而产生：银行临时缺头寸时偏好在同业间借入。仅限金融机构参与，基本为信用拆借，利率一般低于央行再贴现利率。支付工具中，央行资金支付凭证当日抵补称“<strong>今日货币</strong>”，支票次日抵补称“<strong>明日货币</strong>”。</p>
+  <p><strong><span class="hl-bg-blue">Shibor</span>（上海银行间同业拆放利率）</strong>：由 <strong>18 家</strong>高信用等级商业银行组团报价，每个交易日<strong>剔除最高、最低各 4 家</strong>报价后，对其余 10 家做<strong>算术平均</strong>，于 11:00 对外发布（覆盖 O/N、1W、2W、1M、3M、6M、9M、1Y）。</p>
+</section>
+
+<section class="chapter-sec" id="sec-3-3">
+  <div class="sec-head"><span class="sec-num">03.3</span><h2>回购市场（正/逆回购与质押/买断）</h2></div>
+  <p><strong><span class="hl-bg-blue">回购协议</span></strong>本质上是以证券（主要是国债）作抵押品的短期抵押贷款：卖券方（正回购）借入资金，买券方（逆回购）融出资金，且银行通过回购融入的资金<strong>无需缴纳法定存款准备金</strong>。</p>
+  <div class="eq-plain"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mi>P</mi><mi>P</mi><mo>×</mo><mi>R</mi><mi>R</mi><mo>×</mo><mfrac><mi>T</mi><mn>360</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>R</mi><mi>P</mi><mo>=</mo><mi>P</mi><mi>P</mi><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">I = PP \times RR \times \frac{T}{360}, \qquad RP = PP + I</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">360</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span></div>
+  <p><strong>质押式 vs 买断式</strong>：<span class="hl-fg-magenta">质押式回购</span>债券被冻结、<strong>所有权不转移</strong>；<span class="hl-fg-magenta">买断式回购</span>（开放式回购）<strong>所有权转移</strong>，买方可在协议期内自由支配再买卖，故买断式回购利率通常<strong>低于</strong>质押式回购。</p>
+</section>
+
+<section class="chapter-sec" id="sec-3-4">
+  <div class="sec-head"><span class="sec-num">03.4</span><h2>票据、商业票据、银行承兑汇票与 CD</h2></div>
+  <ul class="clean-list">
+    <li><strong>票据五大特征</strong>：完全有价证券（绝对证券）、设权证券、无因证券、流通证券、返还证券。</li>
+    <li><strong>汇票 / 本票 / 支票</strong>：汇票三方有承兑制度；本票两方无承兑（<strong>中国本票仅指银行本票，且仅见票即付</strong>）；支票见票即付替代现金。</li>
+    <li><strong><span class="hl-bg-blue">商业票据</span>（CP）</strong>：大公司发行的短期<strong>无担保</strong>承诺凭证（美国偏本票、英国偏汇票），二级市场<strong><span class="hl-bg-red">不发达</span></strong>；发行价格公式：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>F</mi><mrow><mn>1</mn><mo>+</mo><mi>r</mi><mo>⋅</mo><mi>t</mi><mi mathvariant="normal">/</mi><mn>360</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">P = \frac{F}{1 + r \cdot t/360}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3923em;vertical-align:-0.52em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">+</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mbin mtight">⋅</span><span class="mord mathnormal mtight">t</span><span class="mord mtight">/360</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>。</li>
+    <li><strong><span class="hl-bg-blue">银行承兑汇票</span>（BA）</strong>：经银行承兑信用担保，国际贸易中消除买卖双方互信障碍且让进口商本币付款规避外汇风险；我国占比远超商业承兑汇票。</li>
+    <li><strong><span class="hl-bg-blue">大额可转让定期存单</span>（CD）</strong>：1961 年花旗银行因 Q 条例首创，<strong>不记名、到期前可转让</strong>；我国个人认购起点后调至 <strong>20 万元</strong>，机构 1000 万元，利率略高于国库券。</li>
+  </ul>
+</section>
+
+<section class="chapter-sec" id="sec-3-7">
+  <div class="sec-head"><span class="sec-num">03.7</span><h2>短期政府债券三种收益率与工具对比</h2></div>
+  <p>国库券贴现发行，<span class="hl-bg-green">无违约风险</span>、流动性风险小、通胀风险小。设面值 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span>、买入价 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>、距到期日 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> 天：</p>
+  <div class="eq-key"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mi>D</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>P</mi></mrow><mi>F</mi></mfrac><mo>×</mo><mfrac><mn>360</mn><mi>t</mi></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>P</mi></mrow><mi>P</mi></mfrac><mo>×</mo><mfrac><mn>365</mn><mi>t</mi></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mi>E</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>P</mi></mrow><mi>P</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mn>365</mn><mi mathvariant="normal">/</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+y_D &amp;= \frac{F-P}{F}\times\frac{360}{t}\times 100\% \\
+y_{BE} &amp;= \frac{F-P}{P}\times\frac{365}{t}\times 100\% \\
+y_E &amp;= \left(1 + \frac{F-P}{P}\right)^{365/t} - 1
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:7.3706em;vertical-align:-3.4353em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.9353em;"><span style="top:-6.3029em;"><span class="pstrut" style="height:3.7279em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.9565em;"><span class="pstrut" style="height:3.7279em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-1.2426em;"><span class="pstrut" style="height:3.7279em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.4353em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.9353em;"><span style="top:-6.3029em;"><span class="pstrut" style="height:3.7279em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">360</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">100%</span></span></span><span style="top:-3.9565em;"><span class="pstrut" style="height:3.7279em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">365</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">100%</span></span></span><span style="top:-1.2426em;"><span class="pstrut" style="height:3.7279em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.7279em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">365/</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:3.4353em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+  <p><strong>大小铁律</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>D</mi></msub><mo>&lt;</mo><msub><mi>y</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub><mo>&lt;</mo><msub><mi>y</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">y_D &lt; y_{BE} &lt; y_E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。<span class="hl-fg-teal">等价收益率</span>改用更小的投资额 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> 作分母且按 365 天计，故高于<span class="hl-fg-teal">贴现收益率</span>；未考虑复利滚动，故低于<span class="hl-fg-teal">真实收益率</span>。</p>
+  <div class="table-wrap">
+    <table class="spec-table">
+      <thead><tr><th><span class="hl-bg-blue">货币市场</span>工具</th><th>主要发行人</th><th>常见期限</th><th>二级市场活跃度</th></tr></thead>
+      <tbody>
+        <tr><td>国库券</td><td>政府</td><td>13周、26周、1年</td><td><strong>很发达</strong></td></tr>
+        <tr><td>同业拆借</td><td>银行</td><td>1–7天</td><td><strong>无</strong></td></tr>
+        <tr><td><span class="hl-bg-blue">回购协议</span></td><td>银行、大公司</td><td>1–15天</td><td>发达</td></tr>
+        <tr><td><span class="hl-bg-blue">大额可转让定期存单</span>（CD）</td><td>大银行</td><td>14–120天</td><td>发达</td></tr>
+        <tr><td><span class="hl-bg-blue">商业票据</span>（CP）</td><td>财务公司、大公司</td><td>1–270天（多20–40天）</td><td><strong><span class="hl-bg-red">不发达</span></strong></td></tr>
+        <tr><td><span class="hl-bg-blue">银行承兑汇票</span>（BA）</td><td>银行</td><td>30–180天</td><td>发达</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="examples-section" id="ch3-examples">
+  <div class="part-marker examples-marker"><span>第二部分 · 本章例题与术语精讲</span></div>
+  <article class="example-item">
+    <div class="ex-header"><span class="ex-badge">例 3.1</span><span class="ex-stem">央票面值 100 元、报价 97.43 元、剩 323 天到期，计算三种收益率。</span></div>
+    <div class="ex-solution">
+      <div class="ex-step"><span class="step-tag">贴现率</span><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>D</mi></msub><mo>=</mo><mfrac><mn>2.57</mn><mn>100</mn></mfrac><mo>×</mo><mfrac><mn>360</mn><mn>323</mn></mfrac><mo>=</mo></mrow><annotation encoding="application/x-tex">y_D = \frac{2.57}{100}\times\frac{360}{323} =</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">100</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2.57</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">323</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">360</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> <span class="hl-bg-purple"><strong>2.86%</strong></span></div></div>
+      <div class="ex-step"><span class="step-tag">等价率</span><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub><mo>=</mo><mfrac><mn>2.57</mn><mn>97.43</mn></mfrac><mo>×</mo><mfrac><mn>365</mn><mn>323</mn></mfrac><mo>=</mo></mrow><annotation encoding="application/x-tex">y_{BE} = \frac{2.57}{97.43}\times\frac{365}{323} =</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">97.43</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2.57</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">323</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">365</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> <span class="hl-bg-purple"><strong>2.98%</strong></span></div></div>
+      <div class="ex-step"><span class="step-tag">真实率</span><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>E</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2.57</mn><mi mathvariant="normal">/</mi><mn>97.43</mn><msup><mo stretchy="false">)</mo><mrow><mn>365</mn><mi mathvariant="normal">/</mi><mn>323</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">y_E = (1 + 2.57/97.43)^{365/323} - 1 =</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.138em;vertical-align:-0.25em;"></span><span class="mord">2.57/97.43</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">365/323</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> <span class="hl-bg-purple"><strong>2.99%</strong></span></div></div>
+    </div>
+  </article>
+</section>
+
+    </div>
+    <nav class="sec-nav" aria-label="章节翻页">
+      <button type="button" class="sec-nav-btn" data-nav-section="ch2">← 上一节：第 2 章 利率概述</button>
+      <button type="button" class="sec-nav-btn" data-nav-section="ch4">下一节：第 4 章 资本市场（债券） →</button>
+    </nav>
+  </div>
+</div>
+<script>
+(function() {
+  const SECTION_ID = "ch3";
+  const shell = document.getElementById('sec-shell') || document.getElementById('doc-shell');
+
+  function applyTheme(data) {
+    if (!data || typeof data !== 'object') return;
+    const paper = data.paperTheme || data.paper;
+    const font = data.fontTheme || data.font;
+    if (paper) document.documentElement.setAttribute('data-paper', String(paper));
+    if (font) document.documentElement.setAttribute('data-font', String(font));
+    let darkVal = null;
+    if (typeof data.isDark === 'boolean') darkVal = data.isDark;
+    else if (typeof data.dark === 'boolean') darkVal = data.dark;
+    else if (data.theme === 'dark' || data.theme === 'light') darkVal = data.theme === 'dark';
+    if (darkVal !== null) {
+      document.documentElement.setAttribute('data-dark', darkVal ? 'true' : 'false');
+      document.documentElement.classList.toggle('dark', darkVal);
+    }
+    if (typeof data.fontSize === 'number' && data.fontSize >= 12 && data.fontSize <= 24 && shell) {
+      const pt = Math.round(data.fontSize * 0.68 * 10) / 10;
+      shell.querySelectorAll('.sec-body, .hb-full-section').forEach((el) => {
+        el.style.fontSize = pt + 'pt';
+      });
+    }
+  }
+
+  function scrollToAnchor(rawId, behavior) {
+    if (!rawId) return;
+    let id = String(rawId).replace(/^#/, '').trim();
+    if (!id) return;
+    let el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: behavior || 'smooth', block: 'start' });
+  }
+
+  window.addEventListener('message', (e) => {
+    const data = e && e.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'HANDBOOK_THEME_SYNC' || data.type === 'HANDBOOK_THEME_SYNC') applyTheme(data);
+    else if (data.type === 'HANDBOOK_SCROLL_TO' || data.type === 'HANDBOOK_SCROLL_TO') scrollToAnchor(data.anchor || data.id || data.hash, 'smooth');
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash) scrollToAnchor(location.hash, 'smooth');
+  });
+
+  document.querySelectorAll('[data-nav-section]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-nav-section');
+      if (!targetId) return;
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'HANDBOOK_NAV', sectionId: targetId }, '*');
+      } else {
+        location.href = './' + targetId + '.html';
+      }
+    });
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (location.hash) setTimeout(() => scrollToAnchor(location.hash, 'auto'), 40);
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'HANDBOOK_SECTION_READY', sectionId: SECTION_ID }, '*');
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+<script>
+(function() {
+  const TARGET_EL = document.getElementById('sec-shell') || document.getElementById('doc-shell');
+  if (!TARGET_EL) return;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const STORAGE_KEY = 'fm_stylus_v1:handbook:' + "ch1";
+  const COLORS = ['#dc2626', '#2563eb', '#059669', '#d97706', '#1e293b'];
+  const MAX_STROKES = 600;
+
+  let strokes = [];
+  let active = false;
+  let tool = 'pen';
+  let color = COLORS[0];
+  let drawing = null;
+  let activePathEl = null;
+  let activePointerId = null;
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) strokes = parsed;
+    }
+  } catch (_) {}
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'hb-stylus-svg idle-empty');
+  svg.setAttribute('viewBox', '0 0 1000 1000');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  TARGET_EL.appendChild(svg);
+
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'hb-stylus-fab';
+  fab.textContent = '✎ 批注';
+  fab.title = '开启/关闭手写批注（笔迹保存在本机浏览器）';
+  document.body.appendChild(fab);
+
+  const bar = document.createElement('div');
+  bar.className = 'hb-stylus-bar';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', '手写批注工具栏');
+  bar.innerHTML = [
+    '<button type="button" class="hb-st-btn active" data-st-tool="pen">细笔</button>',
+    '<button type="button" class="hb-st-btn" data-st-tool="pen-med">中笔</button>',
+    '<button type="button" class="hb-st-btn" data-st-tool="highlighter">荧光</button>',
+    '<button type="button" class="hb-st-btn" data-st-tool="eraser">橡皮</button>',
+    '<span class="hb-st-sep"></span>',
+    COLORS.map((c, idx) => '<button type="button" class="hb-st-color' + (idx === 0 ? ' active' : '') + '" data-st-color="' + c + '" style="background:' + c + '" aria-label="画笔颜色 ' + c + '"></button>').join(''),
+    '<span class="hb-st-sep"></span>',
+    '<button type="button" class="hb-st-btn" data-st-act="undo">撤销</button>',
+    '<button type="button" class="hb-st-btn" data-st-act="clear">清空</button>',
+    '<button type="button" class="hb-st-btn done" data-st-act="done">完成</button>'
+  ].join('');
+  document.body.appendChild(bar);
+
+  function pointsToPathD(pts) {
+    if (!pts || !pts.length) return '';
+    const p0 = pts[0];
+    const x0 = (p0[0] * 1000).toFixed(2);
+    const y0 = (p0[1] * 1000).toFixed(2);
+    if (pts.length === 1) {
+      return 'M ' + x0 + ' ' + y0 + ' L ' + (p0[0] * 1000 + 0.05).toFixed(2) + ' ' + (p0[1] * 1000 + 0.05).toFixed(2);
+    }
+    let d = 'M ' + x0 + ' ' + y0;
+    for (let i = 1; i < pts.length; i++) {
+      d += ' L ' + (pts[i][0] * 1000).toFixed(2) + ' ' + (pts[i][1] * 1000).toFixed(2);
+    }
+    return d;
+  }
+
+  function createStrokePath(s) {
+    const el = document.createElementNS(SVG_NS, 'path');
+    el.setAttribute('d', pointsToPathD(s.pts));
+    el.setAttribute('stroke', s.color || (s.tool === 'highlighter' ? '#d97706' : '#dc2626'));
+    el.setAttribute('stroke-width', String(s.width || (s.tool === 'highlighter' ? 16 : 2.2)));
+    if (s.tool === 'highlighter') {
+      el.setAttribute('stroke-opacity', '0.28');
+      el.setAttribute('class', 'hb-hl');
+    } else {
+      el.setAttribute('stroke-opacity', '0.92');
+    }
+    return el;
+  }
+
+  function syncVisibility() {
+    const hasInk = strokes.length > 0 || !!drawing;
+    svg.classList.toggle('idle-empty', !active && !hasInk);
+    svg.classList.toggle('active', active);
+    svg.classList.toggle('eraser', active && tool === 'eraser');
+    fab.classList.toggle('has-ink', strokes.length > 0);
+  }
+
+  function saveStrokes() {
+    try {
+      if (strokes.length === 0) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(strokes.slice(-MAX_STROKES)));
+    } catch (_) {}
+    syncVisibility();
+  }
+
+  function renderAll() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    for (let i = 0; i < strokes.length; i++) {
+      const s = strokes[i];
+      if (!s || !Array.isArray(s.pts) || s.pts.length === 0) continue;
+      svg.appendChild(createStrokePath(s));
+    }
+    if (drawing && drawing.pts && drawing.pts.length > 0) {
+      activePathEl = createStrokePath(drawing);
+      svg.appendChild(activePathEl);
+    } else {
+      activePathEl = null;
+    }
+    syncVisibility();
+  }
+
+  function setStylusActive(next, notifyParent) {
+    active = !!next;
+    bar.classList.toggle('open', active);
+    fab.style.display = active ? 'none' : 'inline-flex';
+    syncVisibility();
+    if (notifyParent && window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'HANDBOOK_STYLUS_STATE', active }, '*'); } catch (_) {}
+    }
+  }
+
+  function eraseNear(rx, ry) {
+    const rect = svg.getBoundingClientRect();
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    const tolSq = 18 * 18;
+    const before = strokes.length;
+    strokes = strokes.filter((s) => {
+      if (!s || !Array.isArray(s.pts)) return false;
+      for (let i = 0; i < s.pts.length; i++) {
+        const dx = (s.pts[i][0] - rx) * w;
+        const dy = (s.pts[i][1] - ry) * h;
+        if (dx * dx + dy * dy <= tolSq) return false;
+      }
+      return true;
+    });
+    if (strokes.length !== before) {
+      saveStrokes();
+      renderAll();
+    }
+  }
+
+  function getRelPoint(e) {
+    const rect = svg.getBoundingClientRect();
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    return [
+      Math.max(0, Math.min(1, Number(((e.clientX - rect.left) / w).toFixed(5)))),
+      Math.max(0, Math.min(1, Number(((e.clientY - rect.top) / h).toFixed(5)))),
+    ];
+  }
+
+  svg.addEventListener('pointerdown', (e) => {
+    if (!active) return;
+    e.preventDefault();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    activePointerId = e.pointerId;
+    const pt = getRelPoint(e);
+    if (tool === 'eraser') {
+      eraseNear(pt[0], pt[1]);
+      return;
+    }
+    const width = tool === 'highlighter' ? 16 : (tool === 'pen-med' ? 4.2 : 2.2);
+    drawing = { tool: tool === 'highlighter' ? 'highlighter' : 'pen', color, width, pts: [pt] };
+    activePathEl = createStrokePath(drawing);
+    svg.appendChild(activePathEl);
+    syncVisibility();
+  });
+
+  svg.addEventListener('pointermove', (e) => {
+    if (!active || activePointerId !== e.pointerId) return;
+    e.preventDefault();
+    const pt = getRelPoint(e);
+    if (tool === 'eraser') {
+      eraseNear(pt[0], pt[1]);
+      return;
+    }
+    if (!drawing || !activePathEl) return;
+    drawing.pts.push(pt);
+    activePathEl.setAttribute('d', pointsToPathD(drawing.pts));
+  });
+
+  function finishStroke(e) {
+    if (activePointerId !== e.pointerId) return;
+    activePointerId = null;
+    try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (drawing && drawing.pts.length > 0) {
+      strokes.push(drawing);
+      drawing = null;
+      activePathEl = null;
+      saveStrokes();
+    }
+  }
+  svg.addEventListener('pointerup', finishStroke);
+  svg.addEventListener('pointercancel', finishStroke);
+
+  fab.addEventListener('click', () => setStylusActive(true, true));
+  bar.querySelectorAll('[data-st-tool]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tool = btn.getAttribute('data-st-tool');
+      bar.querySelectorAll('[data-st-tool]').forEach((b) => b.classList.toggle('active', b === btn));
+      syncVisibility();
+    });
+  });
+  bar.querySelectorAll('[data-st-color]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      color = btn.getAttribute('data-st-color');
+      bar.querySelectorAll('[data-st-color]').forEach((b) => b.classList.toggle('active', b === btn));
+      if (tool === 'eraser') {
+        tool = 'pen';
+        bar.querySelectorAll('[data-st-tool]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-st-tool') === 'pen'));
+        syncVisibility();
+      }
+    });
+  });
+  bar.querySelector('[data-st-act="undo"]').addEventListener('click', () => {
+    if (strokes.length > 0) {
+      strokes.pop();
+      saveStrokes();
+      renderAll();
+    }
+  });
+  bar.querySelector('[data-st-act="clear"]').addEventListener('click', () => {
+    if (strokes.length > 0 && confirm('确定清空本页所有手写批注吗？')) {
+      strokes = [];
+      saveStrokes();
+      renderAll();
+    }
+  });
+  bar.querySelector('[data-st-act="done"]').addEventListener('click', () => setStylusActive(false, true));
+
+  window.addEventListener('message', (e) => {
+    const d = e && e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'HANDBOOK_STYLUS_TOGGLE') {
+      const next = typeof d.active === 'boolean' ? d.active : !active;
+      setStylusActive(next, false);
+    }
+  });
+
+  renderAll();
+})();
+</script>
+<script src="../handbook-themes.js"></script>
+<script src="../handbook-annotations.js"></script>
+</body>
+</html>

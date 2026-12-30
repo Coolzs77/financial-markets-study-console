@@ -1,0 +1,766 @@
+import React, { useState } from 'react';
+import katex from 'katex';
+import * as keywordsModule from '../../data/keywords';
+
+const COURSE_KEYWORDS: string[] = (() => {
+  const mod = keywordsModule as {
+    ACTUARIAL_KEYWORDS?: string[];
+    default?: string[];
+  };
+  if (Array.isArray(mod.ACTUARIAL_KEYWORDS)) return mod.ACTUARIAL_KEYWORDS;
+  if (Array.isArray(mod.default)) return mod.default;
+  return [];
+})();
+
+const MATH_TOKEN_REGEX = /(\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\))/g;
+
+function renderKatexHtml(tex: string, displayMode: boolean): string {
+  return katex.renderToString(tex.trim(), {
+    displayMode,
+    throwOnError: false,
+  });
+}
+
+function isPipeTableSeparator(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed.includes('|') || !trimmed.includes('-')) return false;
+  const cells = splitPipeCells(trimmed);
+  return cells.length >= 2 && cells.every((c) => /^:?-{2,}:?$/.test(c.trim()));
+}
+
+function isPipeTableRow(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed.includes('|')) return false;
+  // Require leading/trailing pipe or at least 2 pipes to avoid false positives on math |x|
+  const pipeCount = (trimmed.match(/\|/g) || []).length;
+  return (trimmed.startsWith('|') && trimmed.endsWith('|')) || pipeCount >= 2;
+}
+
+function splitPipeCells(line: string): string[] {
+  let s = line.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|')) s = s.slice(0, -1);
+  // Do not split pipes inside \(...\) or $$...$$
+  const cells: string[] = [];
+  let buf = '';
+  let inInlineMath = false;
+  let inDisplayMath = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '\\' && s[i + 1] === '(') {
+      inInlineMath = true;
+      buf += '\\(';
+      i++;
+      continue;
+    }
+    if (s[i] === '\\' && s[i + 1] === ')') {
+      inInlineMath = false;
+      buf += '\\)';
+      i++;
+      continue;
+    }
+    if (s[i] === '$' && s[i + 1] === '$') {
+      inDisplayMath = !inDisplayMath;
+      buf += '$$';
+      i++;
+      continue;
+    }
+    if (s[i] === '|' && !inInlineMath && !inDisplayMath) {
+      cells.push(buf.trim());
+      buf = '';
+      continue;
+    }
+    buf += s[i];
+  }
+  cells.push(buf.trim());
+  return cells;
+}
+
+function parseAlignments(sepLine: string): ('left' | 'center' | 'right')[] {
+  return splitPipeCells(sepLine).map((cell) => {
+    const t = cell.trim();
+    if (t.startsWith(':') && t.endsWith(':')) return 'center';
+    if (t.endsWith(':')) return 'right';
+    return 'left';
+  });
+}
+
+const BOLD_PRESERVING_MATH_REGEX = /(\*\*(?:\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|[^*])+?\*\*)/g;
+
+function renderMathInlineParts(
+  segment: string,
+  keyPrefix: string,
+  renderPlain: (plain: string, idx: number) => React.ReactNode
+): React.ReactNode {
+  const tokens = segment.split(MATH_TOKEN_REGEX);
+  return tokens.map((tok, tIdx) => {
+    if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
+      return (
+        <span
+          key={`${keyPrefix}-dm-${tIdx}`}
+          dangerouslySetInnerHTML={{ __html: renderKatexHtml(tok.slice(2, -2), false) }}
+        />
+      );
+    }
+    if (tok.startsWith('\\(') && tok.endsWith('\\)') && tok.length > 4) {
+      return (
+        <span
+          key={`${keyPrefix}-im-${tIdx}`}
+          dangerouslySetInnerHTML={{ __html: renderKatexHtml(tok.slice(2, -2), false) }}
+        />
+      );
+    }
+    if (!tok) return null;
+    return <React.Fragment key={`${keyPrefix}-tx-${tIdx}`}>{renderPlain(tok, tIdx)}</React.Fragment>;
+  });
+}
+
+function renderBoldSegments(plain: string, keyPrefix: string): React.ReactNode {
+  if (!plain.includes('**')) {
+    return renderMathInlineParts(plain, keyPrefix, (txt) => txt);
+  }
+  const parts = plain.split(BOLD_PRESERVING_MATH_REGEX);
+  return parts.map((seg, i) => {
+    if (seg.startsWith('**') && seg.endsWith('**') && seg.length > 4) {
+      const inner = seg.slice(2, -2);
+      return (
+        <strong key={`${keyPrefix}-b-${i}`} className="font-semibold text-slate-900 dark:text-slate-100">
+          {renderMathInlineParts(inner, `${keyPrefix}-b-${i}`, (txt) => txt)}
+        </strong>
+      );
+    }
+    return (
+      <React.Fragment key={`${keyPrefix}-t-${i}`}>
+        {renderMathInlineParts(seg, `${keyPrefix}-t-${i}`, (txt) => txt)}
+      </React.Fragment>
+    );
+  });
+}
+
+export const MathText: React.FC<{ text: string; className?: string }> = ({
+  text,
+  className,
+}) => {
+  if (!text) return null;
+  const lines = text.split('\n');
+  return (
+    <span className={className}>
+      {lines.map((line, lIdx) => {
+        const trimmed = line.trim();
+        const blockMatch = trimmed.match(/^\$\$([^$]+)\$\$$/);
+        if (blockMatch) {
+          return (
+            <span
+              key={lIdx}
+              className="block my-1.5 overflow-x-auto max-w-full"
+              dangerouslySetInnerHTML={{ __html: renderKatexHtml(blockMatch[1], true) }}
+            />
+          );
+        }
+        return (
+          <React.Fragment key={lIdx}>
+            {lIdx > 0 && <br />}
+            {renderBoldSegments(line, `${lIdx}`)}
+          </React.Fragment>
+        );
+      })}
+    </span>
+  );
+};
+
+interface MarkdownViewerProps {
+  content: string;
+  keywords?: string[];
+  maskKeywords?: boolean;
+  maskHeadings?: boolean;
+  onToggleClozeAll?: boolean;
+  stemMode?: boolean;
+}
+
+const ESCAPED_KEYWORDS = COURSE_KEYWORDS
+  .slice()
+  .sort((a, b) => b.length - a.length)
+  .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+const KEYWORD_REGEX = ESCAPED_KEYWORDS.length
+  ? new RegExp(`(${ESCAPED_KEYWORDS.join('|')})`, 'g')
+  : null;
+
+export const MarkdownViewer: React.FC<MarkdownViewerProps> = ({
+  content,
+  keywords,
+  maskKeywords = false,
+  maskHeadings = false,
+  onToggleClozeAll = false,
+  stemMode = false,
+}) => {
+  const [revealedSet, setRevealedSet] = useState<Set<number>>(new Set());
+  const [revealedHeadingSet, setRevealedHeadingSet] = useState<Set<number>>(new Set());
+
+  const activeKeywords = React.useMemo(() => {
+    if (stemMode) return [];
+    if (keywords && keywords.length > 0) {
+      return keywords.slice().sort((a, b) => b.length - a.length);
+    }
+    return COURSE_KEYWORDS;
+  }, [keywords, stemMode]);
+
+  const activeRegex = React.useMemo(() => {
+    if (stemMode) return null;
+    if (keywords && keywords.length > 0) {
+      const escaped = activeKeywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      return new RegExp(`(${escaped.join('|')})`, 'g');
+    }
+    return KEYWORD_REGEX;
+  }, [activeKeywords, keywords, stemMode]);
+
+  React.useEffect(() => {
+    if (!maskKeywords) setRevealedSet(new Set());
+  }, [maskKeywords, content]);
+
+  React.useEffect(() => {
+    setRevealedHeadingSet(new Set());
+  }, [maskHeadings, content]);
+
+  const toggleHeadingReveal = (lineIdx: number, e: React.MouseEvent | React.KeyboardEvent) => {
+    e.stopPropagation();
+    setRevealedHeadingSet((prev) => {
+      const next = new Set(prev);
+      if (next.has(lineIdx)) next.delete(lineIdx);
+      else next.add(lineIdx);
+      return next;
+    });
+  };
+
+  const renderSubheading = (headingText: string, lineIdx: number) => {
+    if (!maskHeadings) {
+      return (
+        <h4 className="font-extrabold text-[1.06em] text-emerald-600 dark:text-emerald-400 tracking-wide">
+          <MathText text={headingText} />
+        </h4>
+      );
+    }
+    const isHidden = !revealedHeadingSet.has(lineIdx);
+    return (
+      <h4 className="font-extrabold text-[1.06em] text-emerald-600 dark:text-emerald-400 tracking-wide">
+        <span
+          role="button"
+          tabIndex={0}
+          aria-label={isHidden ? '点击显露要点标题' : '点击重新遮挡要点标题'}
+          aria-pressed={!isHidden}
+          data-mask-kind="head"
+          data-masked={isHidden ? 'true' : 'false'}
+          onClick={(e) => toggleHeadingReveal(lineIdx, e)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleHeadingReveal(lineIdx, e);
+            }
+          }}
+          className="paper-mask-m2"
+        >
+          <span className="paper-mask-text">
+            <MathText text={headingText} />
+          </span>
+          <span className="paper-mask-cover" aria-hidden="true" />
+        </span>
+      </h4>
+    );
+  };
+
+  let globalClozeIdx = 0;
+
+  const toggleCloze = (idx: number, e: React.SyntheticEvent) => {
+    e.stopPropagation();
+    setRevealedSet((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) next.delete(idx);
+      else next.add(idx);
+      return next;
+    });
+  };
+
+  const handleClozeKeyDown = (idx: number, e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleCloze(idx, e);
+    }
+  };
+
+  const renderTextSegmentWithKeywords = (
+    text: string,
+    isParentBold: boolean = false,
+    keyPrefix: string = 'kw'
+  ) => {
+    if (!text) return null;
+    if (!activeRegex) {
+      return isParentBold ? (
+        <strong className="font-semibold text-slate-900 dark:text-slate-100">{text}</strong>
+      ) : (
+        <span>{text}</span>
+      );
+    }
+
+    const parts = text.split(activeRegex);
+
+    return parts.map((part, pIdx) => {
+      if (!part) return null;
+      const isKeyword = activeKeywords.includes(part);
+
+      if (isKeyword) {
+        const clozeId = globalClozeIdx++;
+        const isRevealed = !maskKeywords || onToggleClozeAll || revealedSet.has(clozeId);
+
+        if (maskKeywords && !onToggleClozeAll) {
+          return (
+            <span
+              key={`${keyPrefix}-${pIdx}`}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isRevealed}
+              data-mask-kind="kw"
+              data-masked={isRevealed ? 'false' : 'true'}
+              onClick={(e) => toggleCloze(clozeId, e)}
+              onKeyDown={(e) => handleClozeKeyDown(clozeId, e)}
+              className="paper-mask-m2"
+            >
+              <strong className="paper-mask-text font-semibold text-rose-600 dark:text-rose-400">
+                {part}
+              </strong>
+              <span className="paper-mask-cover" aria-hidden="true" />
+            </span>
+          );
+        }
+
+        return (
+          <strong
+            key={`${keyPrefix}-${pIdx}`}
+            className="font-semibold text-rose-600 dark:text-rose-400"
+          >
+            {part}
+          </strong>
+        );
+      }
+
+      if (isParentBold) {
+        return (
+          <strong key={`${keyPrefix}-${pIdx}`} className="font-bold text-slate-900 dark:text-slate-100">
+            {part}
+          </strong>
+        );
+      }
+
+      return <span key={`${keyPrefix}-${pIdx}`}>{part}</span>;
+    });
+  };
+
+  const renderInlineFormatted = (text: string) => {
+    const tagMatch = text.match(/\t*==(\d+)==/);
+    let mainText = text;
+    let badgeNum: string | null = null;
+    if (tagMatch) {
+      mainText = text.replace(/\t*==(\d+)==/, '');
+      badgeNum = tagMatch[1];
+    } else {
+      mainText = text.replace(/\t*==\d+==/g, '');
+    }
+
+    // Parse bold spans BEFORE splitting math tokens so **... \(...\) ...** never splits across tokens
+    const boldTokens = mainText.split(BOLD_PRESERVING_MATH_REGEX);
+
+    return (
+      <span className="leading-relaxed">
+        {boldTokens.map((segment, i) => {
+          if (segment.startsWith('**') && segment.endsWith('**') && segment.length >= 4) {
+            const rawWord = segment.slice(2, -2);
+            if (stemMode) {
+              return (
+                <strong key={`b-${i}`} className="font-semibold text-slate-900 dark:text-slate-100">
+                  {renderMathInlineParts(rawWord, `stem-b-${i}`, (txt) => txt)}
+                </strong>
+              );
+            }
+
+            const nextSeg = boldTokens[i + 1] || '';
+            const isFollowedByColon = /^[：:]/.test(nextSeg);
+            const isLeadPhrase = isFollowedByColon || rawWord.endsWith('：') || rawWord.endsWith(':');
+
+            if (isLeadPhrase) {
+              return (
+                <strong
+                  key={`lead-${i}`}
+                  className="font-bold text-indigo-700 dark:text-indigo-300"
+                >
+                  {renderMathInlineParts(rawWord, `lead-${i}`, (txt) => txt)}
+                </strong>
+              );
+            }
+
+            const visibleLen = rawWord.replace(MATH_TOKEN_REGEX, 'X').length;
+            const isShortTerm =
+              visibleLen <= 15 &&
+              !rawWord.includes('。') &&
+              !rawWord.includes('；');
+
+            if (isShortTerm) {
+              const clozeId = globalClozeIdx++;
+              const isRevealed = !maskKeywords || onToggleClozeAll || revealedSet.has(clozeId);
+
+              if (maskKeywords && !onToggleClozeAll) {
+                return (
+                  <span
+                    key={`kw-${i}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isRevealed}
+                    data-mask-kind="kw"
+                    data-masked={isRevealed ? 'false' : 'true'}
+                    onClick={(e) => toggleCloze(clozeId, e)}
+                    onKeyDown={(e) => handleClozeKeyDown(clozeId, e)}
+                    className="paper-mask-m2"
+                  >
+                    <strong className="paper-mask-text font-semibold text-rose-600 dark:text-rose-400">
+                      {renderMathInlineParts(rawWord, `kw-m-${i}`, (txt) => txt)}
+                    </strong>
+                    <span className="paper-mask-cover" aria-hidden="true" />
+                  </span>
+                );
+              }
+
+              return (
+                <strong
+                  key={`kw-${i}`}
+                  className="font-semibold text-rose-600 dark:text-rose-400"
+                >
+                  {renderMathInlineParts(rawWord, `kw-${i}`, (txt) => txt)}
+                </strong>
+              );
+            }
+
+            return (
+              <React.Fragment key={`bold-${i}`}>
+                {renderMathInlineParts(rawWord, `bold-${i}`, (txt, tIdx) =>
+                  renderTextSegmentWithKeywords(txt, true, `bold-${i}-${tIdx}`)
+                )}
+              </React.Fragment>
+            );
+          }
+
+          return (
+            <React.Fragment key={`seg-${i}`}>
+              {renderMathInlineParts(segment, `seg-${i}`, (plainText, mIdx) => {
+                const italicTokens = plainText.split(/(\*[^*]+\*)/g);
+                return italicTokens.map((part, j) => {
+                  if (part.startsWith('*') && part.endsWith('*') && part.length >= 2) {
+                    const rawItalic = part.slice(1, -1);
+                    return (
+                      <span
+                        key={j}
+                        className="font-semibold text-slate-800 dark:text-slate-200"
+                      >
+                        {renderTextSegmentWithKeywords(rawItalic, false, `it-${i}-${mIdx}-${j}`)}
+                      </span>
+                    );
+                  }
+                  return (
+                    <React.Fragment key={j}>
+                      {renderTextSegmentWithKeywords(part, false, `txt-${i}-${mIdx}-${j}`)}
+                    </React.Fragment>
+                  );
+                });
+              })}
+            </React.Fragment>
+          );
+        })}
+
+        {badgeNum && (
+          <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 select-none align-middle">
+            共 {badgeNum} 点
+          </span>
+        )}
+      </span>
+    );
+  };
+
+  const renderThreeLineTable = (
+    headerLine: string,
+    sepLine: string,
+    bodyLines: string[],
+    tableKey: number
+  ) => {
+    const headers = splitPipeCells(headerLine);
+    const alignments = parseAlignments(sepLine);
+    const alignClass = (idx: number) => {
+      const a = alignments[idx] || 'left';
+      if (a === 'center') return 'text-center';
+      if (a === 'right') return 'text-right';
+      return 'text-left';
+    };
+
+    return (
+      <div key={`tbl-${tableKey}`} className="my-3 overflow-x-auto max-w-full">
+        <table className="w-full border-collapse text-[0.86em] tabular-nums border-t-2 border-b-2 border-stone-600/80 dark:border-stone-400/70">
+          <thead>
+            <tr className="border-b border-stone-500/70 dark:border-stone-500/70">
+              {headers.map((h, hIdx) => (
+                <th
+                  key={hIdx}
+                  className={`py-2 px-2.5 font-semibold text-stone-900 dark:text-stone-100 whitespace-nowrap ${alignClass(hIdx)}`}
+                >
+                  <MathText text={h} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {bodyLines.map((rowLine, rIdx) => {
+              const cells = splitPipeCells(rowLine);
+              return (
+                <tr
+                  key={rIdx}
+                  className="hover:bg-stone-200/35 dark:hover:bg-stone-800/35 transition-colors"
+                >
+                  {headers.map((_, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className={`py-1.5 px-2.5 text-stone-800 dark:text-stone-200 align-top ${alignClass(cIdx)}`}
+                    >
+                      <MathText text={cells[cIdx] ?? ''} />
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    );
+  };
+
+  // Group lines into blocks (handling multi-line $$...$$ display math and Markdown three-line tables)
+  const rawLines = content.split('\n');
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < rawLines.length) {
+    const line = rawLines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    // 1. Multi-line display formula: line starts with $$ (and doesn't close on same line)
+    if (trimmed === '$$' || (trimmed.startsWith('$$') && !trimmed.endsWith('$$'))) {
+      let buf = trimmed.replace(/^\$\$/, '');
+      i++;
+      while (i < rawLines.length) {
+        const nextTrim = rawLines[i].trim();
+        if (nextTrim.endsWith('$$')) {
+          buf += '\n' + nextTrim.replace(/\$\$$/, '');
+          i++;
+          break;
+        }
+        buf += '\n' + rawLines[i];
+        i++;
+      }
+      nodes.push(
+        <div
+          key={`dmath-${i}`}
+          className="my-2 overflow-x-auto max-w-full"
+          dangerouslySetInnerHTML={{ __html: renderKatexHtml(buf, true) }}
+        />
+      );
+      continue;
+    }
+
+    // 2. Single-line block formula $$...$$
+    const blockMathMatch = trimmed.match(/^\$\$([^$]+)\$\$$/);
+    if (blockMathMatch) {
+      nodes.push(
+        <div
+          key={`bmath-${i}`}
+          className="my-2 overflow-x-auto max-w-full"
+          dangerouslySetInnerHTML={{ __html: renderKatexHtml(blockMathMatch[1], true) }}
+        />
+      );
+      i++;
+      continue;
+    }
+
+    // 3. Markdown three-line pipe table
+    if (
+      i + 1 < rawLines.length &&
+      isPipeTableRow(trimmed) &&
+      isPipeTableSeparator(rawLines[i + 1])
+    ) {
+      const headerLine = trimmed;
+      const sepLine = rawLines[i + 1];
+      const bodyLines: string[] = [];
+      i += 2;
+      while (i < rawLines.length && isPipeTableRow(rawLines[i].trim())) {
+        bodyLines.push(rawLines[i].trim());
+        i++;
+      }
+      nodes.push(renderThreeLineTable(headerLine, sepLine, bodyLines, i));
+      continue;
+    }
+
+    const lineIdx = i;
+    i++;
+
+    const leadingSpaces = line.search(/\S|$/);
+    const isLevel2 = leadingSpaces >= 4 || line.startsWith('    -');
+    const isLevel1 = (leadingSpaces >= 2 && leadingSpaces < 4) || line.startsWith('  -');
+    const isLevel0 = !isLevel1 && !isLevel2;
+
+    let cleanText = trimmed;
+    if (cleanText.startsWith('- ')) {
+      cleanText = cleanText.slice(2);
+    }
+
+    if (stemMode) {
+      nodes.push(
+        <div
+          key={`stem-${lineIdx}`}
+          className="text-[0.96rem] font-normal leading-[1.85] text-slate-800 dark:text-slate-200"
+        >
+          {renderInlineFormatted(cleanText)}
+        </div>
+      );
+      continue;
+    }
+
+    if (/^(根据课件|根据教材|根据讲义)/.test(cleanText)) {
+      const tagMatch = cleanText.match(/\t*==(\d+)==/);
+      const badgeNum = tagMatch ? tagMatch[1] : null;
+      const sourceDisplay = cleanText
+        .replace(/\t*==\d+==/g, '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1');
+      nodes.push(
+        <div
+          key={lineIdx}
+          className="text-[0.92em] text-slate-500 dark:text-slate-400 leading-relaxed mb-2.5"
+        >
+          <span>{sourceDisplay}</span>
+          {badgeNum && (
+            <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 select-none align-middle">
+              共 {badgeNum} 点
+            </span>
+          )}
+        </div>
+      );
+      continue;
+    }
+
+    // Pure wrapped Tier-1 italic heading (handles colons inside *...* such as *（二）第（1）问：常利息力情形*)
+    const isPureWrappedItalicHeading =
+      !isLevel2 && /^\*[^*]+\*[:：]?$/.test(cleanText) && !cleanText.includes('**');
+    if (isPureWrappedItalicHeading) {
+      const subTitle = cleanText
+        .replace(/[:：]$/, '')
+        .replace(/^\*|\*$/g, '')
+        .trim();
+      nodes.push(
+        <div key={lineIdx} className="mt-4 mb-1 pt-1 first:mt-0 first:pt-0">
+          {renderSubheading(subTitle, lineIdx)}
+        </div>
+      );
+      continue;
+    }
+
+    const hasColonWithBody = /[:：].+$/.test(cleanText);
+
+    if (!isLevel2 && hasColonWithBody) {
+      const inlineSummaryMatch = cleanText.match(
+        /^([（\(][一二三四五六七八九十0-9]+[）\)][^：:]{1,30}|\d+[\.、]\s*\*\*[^*]+\*\*|\d+[\.、]\s*[^：:]{1,30}|[一二三四五六七八九十]+[、.][^：:]{1,30}|\*[^*]+\*|[^*。；\n：:]{2,25})[：:]([\s\S]+)$/
+      );
+
+      if (inlineSummaryMatch) {
+        const rawHeader = inlineSummaryMatch[1]
+          .replace(/[:：]$/, '')
+          .replace(/\*\*([^*]+)\*\*/g, '$1')
+          .replace(/\*([^*]+)\*/g, '$1')
+          .replace(/^[*_]+|[*_]+$/g, '')
+          .trim();
+        const rawBody = inlineSummaryMatch[2].trim();
+        const clauses = rawBody.split(/[；;]\s*/).map((c) => c.trim()).filter(Boolean);
+
+        nodes.push(
+          <div key={lineIdx} className="mt-3.5 mb-1 pt-0.5 first:mt-0 first:pt-0 space-y-1">
+            {renderSubheading(rawHeader, lineIdx)}
+            <div className="space-y-1">
+              {clauses.map((clause, cIdx) => (
+                <div
+                  key={cIdx}
+                  className="flex items-start gap-2 text-[1em] leading-relaxed pl-4 py-0.5 text-slate-800 dark:text-slate-200"
+                >
+                  <span className="text-slate-400 mt-1 select-none text-xs font-mono shrink-0">
+                    •
+                  </span>
+                  <div className="flex-1 min-w-0">{renderInlineFormatted(clause)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+        continue;
+      }
+    }
+
+    const isSubheading =
+      /^[\\*]*[（\(][一二三四五六七八九十0-9]+[）\)][^。；\n]*[:：]?$/.test(cleanText) ||
+      /^[\\*]*[一二三四五六七八九十]+[、.][^。；\n]*[:：]?$/.test(cleanText) ||
+      (/^\*[^*]+\*[:：]?$/.test(cleanText) && !cleanText.includes('**')) ||
+      (/^\*\*[^*]+\*\*[:：]?$/.test(cleanText) && cleanText.length <= 40) ||
+      (/^\d+[\.、][^。；\n]{1,30}[:：]?$/.test(cleanText) && !cleanText.includes('。') && !cleanText.includes('；'));
+
+    if (isSubheading && !hasColonWithBody) {
+      const subTitle = cleanText
+        .replace(/[:：]$/, '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/^[*_]+|[*_]+$/g, '')
+        .trim();
+      nodes.push(
+        <div key={lineIdx} className="mt-4 mb-1 pt-1 first:mt-0 first:pt-0">
+          {renderSubheading(subTitle, lineIdx)}
+        </div>
+      );
+      continue;
+    }
+
+    if (isLevel0) {
+      nodes.push(
+        <div
+          key={lineIdx}
+          className="text-[1.02em] font-medium text-slate-800 dark:text-slate-200 leading-relaxed mb-2.5"
+        >
+          {renderInlineFormatted(cleanText)}
+        </div>
+      );
+      continue;
+    }
+
+    nodes.push(
+      <div
+        key={lineIdx}
+        className={`flex items-start gap-2 text-[1em] leading-relaxed ${
+          isLevel2 ? 'pl-4 py-0.5 text-slate-700 dark:text-slate-300' : 'pl-1 py-0.5 text-slate-800 dark:text-slate-200'
+        }`}
+      >
+        <span className="text-slate-400 mt-1 select-none text-xs font-mono shrink-0">
+          •
+        </span>
+        <div className="flex-1 min-w-0">{renderInlineFormatted(cleanText)}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={stemMode ? 'space-y-1.5 text-slate-800 dark:text-slate-200' : 'space-y-2 text-slate-700 dark:text-slate-300'}>
+      {nodes}
+    </div>
+  );
+};

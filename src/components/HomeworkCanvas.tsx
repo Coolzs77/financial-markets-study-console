@@ -1,0 +1,286 @@
+import React, { useState, useEffect } from 'react';
+import {
+  BookOpen,
+  BookOpenText,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
+import { HomeworkQuestion, ChapterMeta } from '../data/types';
+import { ClayQuestionNav } from './common/ClayQuestionNav';
+import { ChapterSelect } from './common/ChapterSelect';
+import { MarkdownViewer } from './common/MarkdownViewer';
+import { EViewsTableCard } from './common/EViewsTableCard';
+import { StylusOverlay } from './common/StylusOverlay';
+import { HOMEWORK_PPT_REFS, stripTrailingPptTag } from '../data/pptRefs';
+import { useBookPageTurn } from '../hooks/useBookPageTurn';
+
+type HomeworkFilter = 'all' | 'completed' | 'uncompleted' | 'starred';
+
+interface HomeworkCanvasProps {
+  questions: HomeworkQuestion[];
+  currentIndex: number;
+  onPrev: () => void;
+  onNext: () => void;
+  onJumpToIndex: (idx: number) => void;
+  completedList: number[];
+  onToggleCompleted: (id: number) => void;
+  starredList?: number[];
+  onToggleStar?: (id: number) => void;
+  activeFilter?: HomeworkFilter;
+  onSelectFilter?: (f: HomeworkFilter) => void;
+  totalCount?: number;
+  completedCount?: number;
+  starredCount?: number;
+  chapters?: ChapterMeta[];
+  selectedChapterId?: number | null;
+  onSelectChapter?: (chId: number | null) => void;
+  onOpenHandbook?: (anchor?: string) => void;
+}
+
+export const HomeworkCanvas: React.FC<HomeworkCanvasProps> = ({
+  questions,
+  currentIndex,
+  onPrev,
+  onNext,
+  onJumpToIndex,
+  completedList,
+  onToggleCompleted,
+  starredList = [],
+  onToggleStar = () => {},
+  activeFilter = 'all',
+  onSelectFilter,
+  totalCount,
+  completedCount,
+  starredCount,
+  chapters = [],
+  selectedChapterId = null,
+  onSelectChapter,
+  onOpenHandbook,
+}) => {
+  const [maskHeadings, setMaskHeadings] = useState<boolean>(false);
+  const [isMasking, setIsMasking] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
+
+  const safeIndex = Math.min(Math.max(0, currentIndex), Math.max(0, questions.length - 1));
+  const currentQ = questions[safeIndex] || questions[0];
+  const turnClass = useBookPageTurn(currentQ?.id ?? 0, safeIndex);
+
+  const handleCopyCurrent = () => {
+    if (!currentQ) return;
+    const text = `【第 ${currentQ.chapterId} 章 · 第 ${currentQ.id} 题】${currentQ.question}\n\n参考答案：\n${currentQ.answer}`;
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement).tagName)) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setMaskHeadings((prev) => !prev);
+      } else if (e.key === 'j' || e.key === 'J' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        onPrev();
+      } else if (e.key === 'k' || e.key === 'K' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        onNext();
+      } else if (e.key === 'm' || e.key === 'M') {
+        if (currentQ) {
+          e.preventDefault();
+          onToggleCompleted(currentQ.id);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onPrev, onNext, currentQ, onToggleCompleted]);
+
+  const effectiveTotal = totalCount ?? questions.length;
+  const effectiveCompleted = completedCount ?? completedList.length;
+  const effectiveUncompleted = Math.max(0, effectiveTotal - effectiveCompleted);
+  const effectiveStarred = starredCount ?? starredList.length;
+
+  const filterPills = (onSelectFilter || onSelectChapter) ? (
+    <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+      {onSelectFilter && (
+        <div
+          role="group"
+          aria-label="作业题筛选"
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          {(
+            [
+              { key: 'all', label: '全部', count: effectiveTotal, tone: 'blue' },
+              { key: 'uncompleted', label: '未做', count: effectiveUncompleted, tone: 'blue' },
+              { key: 'completed', label: '已做', count: effectiveCompleted, tone: 'green' },
+              { key: 'starred', label: '收藏', count: effectiveStarred, tone: 'amber' },
+            ] as const
+          ).map((item) => {
+            const isActive = activeFilter === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => onSelectFilter(item.key)}
+                aria-pressed={isActive}
+                data-tone={item.tone}
+                className={`paper-btn paper-btn-compact${isActive ? ' is-active' : ''}`}
+              >
+                <span>{item.label}</span>
+                <span className="cnt">{item.count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {onSelectChapter && chapters.length > 0 && (
+        <ChapterSelect
+          chapters={chapters}
+          selectedChapterId={selectedChapterId}
+          onSelectChapter={onSelectChapter}
+          className="ml-auto"
+        />
+      )}
+    </div>
+  ) : null;
+
+  if (!currentQ) {
+    return (
+      <div className="flex-1 min-w-0 flex flex-col gap-3 p-3 sm:p-5 lg:p-6 overflow-y-auto max-h-[calc(100vh-4rem)]">
+        {filterPills}
+        <div className="book-stage mt-1 mb-6 flex flex-col items-center justify-center">
+          <div className="book-page w-full max-w-2xl p-10 text-center flex flex-col items-center text-stone-600 dark:text-stone-400">
+            <BookOpen className="w-12 h-12 mb-3 text-stone-300 dark:text-stone-600" />
+            <p className="text-base font-medium mb-3">当前章节暂无作业题</p>
+            {onSelectFilter && (
+              <button
+                type="button"
+                onClick={() => onSelectFilter('all')}
+                data-tone="blue"
+                className="paper-btn is-active"
+              >
+                查看全部
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const isCompleted = completedList.includes(currentQ.id);
+  const isStarred = starredList.includes(currentQ.id);
+  const allItemIds = questions.map((q) => q.id);
+
+  return (
+    <div className="flex-1 min-w-0 flex flex-col gap-3 p-2.5 sm:p-5 lg:p-6 overflow-y-auto max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100vh-4rem)] select-text">
+      {filterPills}
+
+      <ClayQuestionNav
+        currentIndex={safeIndex}
+        totalFiltered={questions.length}
+        onPrev={onPrev}
+        onNext={onNext}
+        onJumpToIndex={onJumpToIndex}
+        allItemIds={allItemIds}
+        completedItemIds={completedList}
+        starredItemIds={starredList}
+        isMemorized={isCompleted}
+        onToggleMemorized={() => onToggleCompleted(currentQ.id)}
+        actionLabel="已做"
+        isStarred={isStarred}
+        onToggleStar={() => onToggleStar(currentQ.id)}
+        revealed={!maskHeadings}
+        onToggleRevealed={() => setMaskHeadings((p) => !p)}
+        toggleLabel="答案"
+        onCopy={handleCopyCurrent}
+        isCopied={copied}
+        modeBadge="平时作业本"
+        compactIcons={true}
+      />
+
+      <div className="book-stage mt-1 mb-6">
+        <article className={`book-page ${turnClass} p-4 sm:p-9 lg:px-11 lg:py-9`}>
+          <StylusOverlay
+            scopeKey={`homework:${currentQ.id}`}
+            headerLeft={
+              <span className="font-bold text-stone-800 dark:text-stone-200">
+                {currentQ.chapterTitle || '金融市场学'}
+              </span>
+            }
+          >
+          <div className="py-2 space-y-2.5">
+            <h2 className="text-[1.02rem] font-semibold text-slate-900 dark:text-white flex items-baseline gap-2">
+              <span className="font-mono text-teal-700 dark:text-teal-400">专题 #{currentQ.id}</span>
+              {HOMEWORK_PPT_REFS[currentQ.id] && (
+                <span className="font-mono text-xs font-medium text-stone-500 dark:text-stone-400">
+                  （{HOMEWORK_PPT_REFS[currentQ.id]}）
+                </span>
+              )}
+            </h2>
+            <MarkdownViewer content={stripTrailingPptTag(currentQ.question)} stemMode />
+            {currentQ.eviewsTables && currentQ.eviewsTables.length > 0 && (
+              <div className="space-y-2 pt-1">
+                {currentQ.eviewsTables.map((tbl, tIdx) => (
+                  <EViewsTableCard key={tIdx} table={tbl} />
+                ))}
+              </div>
+            )}
+          </div>
+
+          <hr className="book-divider-double my-3" />
+          <div className="pt-2">
+            <div className="flex items-center justify-between pb-3 mb-3">
+              <span className="text-xs font-bold text-stone-600 dark:text-stone-400 tracking-wider">
+                参考解析
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMasking((prev) => !prev)}
+                aria-label={isMasking ? '显露关键词' : '挖空遮挡'}
+                aria-pressed={isMasking}
+                title={isMasking ? '显露关键词' : '挖空遮挡关键词'}
+                data-tone="rose"
+                className={`paper-btn-icon${isMasking ? ' is-active' : ''}`}
+              >
+                {isMasking ? (
+                  <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+            <MarkdownViewer
+              content={currentQ.answer}
+              keywords={currentQ.keywords}
+              maskKeywords={isMasking}
+              maskHeadings={maskHeadings}
+            />
+          </div>
+
+          {onOpenHandbook && (
+            <div className="flex items-center justify-between gap-2 pt-4 mt-6 border-t border-dashed border-stone-300/70 dark:border-stone-700/70">
+              <span className="text-xs text-stone-500 dark:text-stone-400">
+                {currentQ.chapterTitle || '金融市场学'}
+              </span>
+              <button
+                type="button"
+                onClick={() => onOpenHandbook(`ch${currentQ.chapterId}`)}
+                title={`直达讲义第 ${currentQ.chapterId} 章`}
+                className="paper-link-handbook shrink-0"
+              >
+                <BookOpenText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>直达讲义</span>
+              </button>
+            </div>
+          )}
+          </StylusOverlay>
+        </article>
+      </div>
+    </div>
+  );
+};
