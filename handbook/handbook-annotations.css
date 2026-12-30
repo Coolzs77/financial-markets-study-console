@@ -493,7 +493,7 @@ html.dark .anno-dot { border-color: rgba(255, 255, 255, 0.24); }
 /* ==================== 按章节分组的侧边抽屉 & 独立打开悬浮钮 ==================== */
 .hb-anno-fab {
   position: fixed;
-  right: 256px;
+  right: 292px;
   bottom: 20px;
   z-index: 95;
   height: 38px;
