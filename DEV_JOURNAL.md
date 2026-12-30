@@ -176,3 +176,62 @@ npm run build                            # built in 8.12s (index-DK_Dfnvn.js)
 node scratch/e2e_v2.mjs                  # E2E SUMMARY: 30 passed, 0 failed
 ```
 - 全部 6 张最新实机截图已通过人工肉眼复核并保存于 `docs/images/`。
+
+---
+
+## 第 3 轮 [2026-12-30 17:52]：对齐主观题卡片样式（名词解释居中闪卡 + 计算/论述双虚线展开条与采分点）
+
+### 1. 本轮需求与目标 (User Intent & Goal)
+- 用户上传名词解释页面截图并指出：“名词解释这里还是没有和别的控制台的样式对齐啊”。
+- 逐行对照 `actuarial-study-console/src/components/PracticeCanvas.tsx` 后确认：除 `terms`（名词解释）仍是左对齐标题 + 蓝色按钮外，`calc`（计算题）和 `essay`（论述题）也遗漏了母版全宽双虚线点击展开条及采分点列表展示。
+
+### 2. 核心技术实现与代码改动 (Implementation & Changes)
+- [`src/components/PracticeCanvas.tsx`](file:///e:/workspace/financial-markets-study-console/src/components/PracticeCanvas.tsx)：
+  - **名词解释 (`terms`)**：整张 `<article>` 绑定点击翻转（`cursor-pointer select-none group`），`headerLeft` 补齐 `· 名词解释 #{id}`；未翻开时居中大标题 + 柔和灰字 `查看定义`（移除蓝色按钮与标题前序号）；翻开后左侧蓝点 `• <term>` + 分割线 + 释义正文；
+  - **计算题 (`calc`)**：未展开改为全宽双虚线点击条 `展开分步解答与公式推导`；展开后在解答下方补渲染 `分步采分点（共 N 分）` 列表（映射 `rubricPoints: string[]`）；
+  - **论述题 (`essay`)**：未展开改为全宽双虚线点击条 `展开参考答案`；展开后在参考框架下方补渲染 `分小问采分标准（共 N 分）` 列表（映射 `rubric: string[]`）。
+- [`tests/verifyPracticeUI.tsx`](file:///e:/workspace/financial-markets-study-console/tests/verifyPracticeUI.tsx)：新增 `terms` 居中闪卡（不含旧蓝色按钮 `查看参考定义`）、`calc` 与 `essay` 双虚线展开条断言，检查项增至 61 项。
+
+### 3. 遇到问题、根因分析与解决方案 (Issues, RCA & Fixes)
+- **问题现象**：`v1.1.0` 已对齐 `terms/choice/multi/tf/calc/essay` 的外壳与 L4 顶栏，但主观题卡片正文仍沿用了简化按钮形态，且未渲染既有数据中的 `rubricPoints`/`rubric`。
+- **根因 (RCA)**：第 2 轮重写 `PracticeCanvas.tsx` 时重点对齐了工具栏、L4 与选择题，主观题内容区未逐行照抄精算母版的 JSX 交互模板。
+- **解法**：严格按 `actuarial-study-console` 对应行号复刻闪卡、双虚线展开条与采分点分隔列表，并在真机 Chrome 截图中逐屏比对确认。
+
+### 4. 架构与机制演进图 (Architectural Evolution Diagram)
+
+#### 4.1 名词解释闪卡交互状态流
+```mermaid
+stateDiagram-v2
+    [*] --> 背面未翻开: 居中大标题 + 柔和灰字「查看定义」
+    背面未翻开 --> 正面已翻开: 点击整卡 / 绿眼按钮 / Space
+    正面已翻开 --> 背面未翻开: 再次点击卡片空白处 / 绿眼 / Space
+    正面已翻开 --> 正面已翻开: 选中释义文本(stopPropagation 不误翻转)
+```
+**机制解析**：将点击翻转挂在整张 `<article>` 上同时在释义正文容器上阻断冒泡（`e.stopPropagation()`），兼顾单手快速翻卡背诵与选中释义划词复制两种高频操作。
+
+#### 4.2 主观题（计算 / 论述）分步揭示与采分结构
+```mermaid
+flowchart TD
+    Stem["题目题干 (stemMode 试卷正文)"] --> Toggle{"是否展开解答"}
+    Toggle -- "否" --> Bar["全宽双虚线点击条<br/>(展开分步解答 / 展开参考答案)"]
+    Toggle -- "是" --> Ans["参考解答 / 论述框架 (MarkdownViewer)"]
+    Ans --> Rubric["虚线分隔采分点列表<br/>(rubricPoints / rubric, 含分值标题)"]
+```
+**机制解析**：用贴合实体纸卷的双虚线展开条替代高饱和蓝色按钮，减少视觉噪音；展开后同时呈现完整推导和踩分点清单，直接服务考场按点给分的复习习惯。
+
+### 5. 优化改进与体验打磨 (Improvements & Enhancements)
+- `terms`、`calc`、`essay` 三个主观题 Tab 均与精算 / 宏观控制台达到 1:1 视觉一致；
+- 复用既有题库 `rubricPoints` 与 `rubric` 数据字段，未引入冗余存储。
+
+### 6. 验证结果与可复现方法 (Verification & Reproduction)
+```powershell
+npx tsc --noEmit                         # 0 errors
+npx tsx tests/verifyData.ts              # ALL 48 DATA CHECKS PASSED
+npx tsx tests/verifyHomeworkHierarchy.ts # ALL 14 HOMEWORK HIERARCHY CHECKS PASSED
+npx tsx tests/verifyPracticeUI.tsx       # ALL 61 UI & SYNC SSR CHECKS PASSED
+node verify_suite.mjs                    # 10 passed, 0 failed
+npm run build                            # built in 6.83s (index-DGtOB-HQ.js)
+node scratch/cap_subj.mjs                # terms-unflipped / terms-flipped / calc-unexpanded
+node scratch/e2e_v2.mjs                  # E2E SUMMARY: 30 passed, 0 failed
+```
+- 3 张新增主观题截图均已人工复核确认与精算母版一致。

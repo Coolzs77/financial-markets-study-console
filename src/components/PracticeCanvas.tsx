@@ -1172,52 +1172,62 @@ export const PracticeCanvas: React.FC<PracticeCanvasProps> = ({
 
           <div className="flex-1 overflow-y-auto px-3 py-2 md:px-6 md:py-3 flex flex-col items-center">
             <div className="book-stage w-full max-w-4xl mt-1 mb-6">
-              <article className={`book-page ${bookTurnClass} w-full min-h-[300px] pl-7 pr-5 py-5 sm:px-8 sm:py-6 flex flex-col`}>
+              <article
+                onClick={() =>
+                  setIsFlipped((prev) => {
+                    if (!prev) markAttempted('terms', currentTerm.id);
+                    return !prev;
+                  })
+                }
+                className={`book-page ${bookTurnClass} w-full min-h-[320px] pl-7 pr-5 py-5 sm:px-8 sm:py-7 flex flex-col cursor-pointer select-none group`}
+              >
                 <StylusOverlay
                   scopeKey={`practice:terms:${currentTerm.id}`}
                   className="flex-1 flex flex-col"
-                  headerLeft={renderQuestionMetaInline(currentTerm.chapterId, undefined, {
-                    revealed: isFlipped,
-                    sourceCategory: currentTerm.sourceCategory,
-                    sourceLabel: currentTerm.sourceLabel,
-                    source: currentTerm.source,
-                    pptRef: TERM_PPT_REFS[currentTerm.id],
-                  })}
-                >
-                  <div className="space-y-5">
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug pt-2">
-                      <span className="font-mono text-sky-700 dark:text-sky-400 mr-2 text-lg">
-                        {activeTermIdx + 1}.
+                  headerLeft={
+                    <>
+                      {renderQuestionMetaInline(currentTerm.chapterId, currentTerm.chapterTitle, {
+                        revealed: isFlipped,
+                        sourceCategory: currentTerm.sourceCategory,
+                        sourceLabel: currentTerm.sourceLabel,
+                        source: currentTerm.source,
+                        pptRef: TERM_PPT_REFS[currentTerm.id],
+                      })}
+                      <span className="text-stone-300 dark:text-stone-600 select-none" aria-hidden="true">·</span>
+                      <span className="font-mono font-bold text-stone-800 dark:text-stone-200">
+                        名词解释 #{currentTerm.id}
                       </span>
-                      <MathText text={currentTerm.term} />
-                    </h2>
-
-                    {isFlipped ? (
-                      <>
-                        <hr className="book-divider" />
-                        <div className="space-y-2.5 text-[0.96em]">
-                          <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                            规范释义与采分要点：
-                          </div>
-                          <MarkdownViewer content={currentTerm.definition} maskKeywords={false} />
-                        </div>
-                      </>
-                    ) : (
-                      <div className="pt-4">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            markAttempted('terms', currentTerm.id);
-                            setIsFlipped(true);
-                          }}
-                          data-tone="blue"
-                          className="paper-btn is-active"
-                        >
-                          查看参考定义（Space）
-                        </button>
+                    </>
+                  }
+                >
+                  {!isFlipped ? (
+                    <div className="my-auto py-8 text-center">
+                      <div className="space-y-4">
+                        <h2 className="text-[1.85em] font-extrabold text-slate-900 dark:text-white tracking-tight group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                          <MathText text={currentTerm.term} />
+                        </h2>
+                        <p className="text-[0.88em] text-stone-500 dark:text-stone-400 font-medium">
+                          查看定义
+                        </p>
                       </div>
-                    )}
-                  </div>
+                    </div>
+                  ) : (
+                    <div className="my-4 text-left space-y-4">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-sky-600"></span>
+                        <h3 className="text-[1.22em] font-bold text-slate-900 dark:text-white">
+                          <MathText text={currentTerm.term} />
+                        </h3>
+                      </div>
+                      <hr className="book-divider" />
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[1em] leading-relaxed text-slate-800 dark:text-slate-200 select-text cursor-auto"
+                      >
+                        <MarkdownViewer content={currentTerm.definition} maskKeywords={false} />
+                      </div>
+                    </div>
+                  )}
 
                   {renderCardFooterActions(currentTerm.chapterId, currentTerm.handbookAnchor, undefined, {
                     revealed: isFlipped,
@@ -1817,26 +1827,56 @@ export const PracticeCanvas: React.FC<PracticeCanvasProps> = ({
                       </div>
                     </div>
 
-                    {showCalcAnswer ? (
-                      <>
-                        <hr className="book-divider" />
-                        <div className="space-y-3 text-[0.95em]">
-                          <MarkdownViewer content={currentCalc.sampleAnswer} />
-                        </div>
-                      </>
+                    {!showCalcAnswer ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          markAttempted('calc', currentCalc.id);
+                          setShowCalcAnswer(true);
+                        }}
+                        className="w-full py-4 border-y border-dashed border-stone-300/80 dark:border-stone-700/80 text-center cursor-pointer hover:bg-stone-50/40 dark:hover:bg-stone-800/30 transition"
+                      >
+                        <span className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                          展开分步解答与公式推导
+                        </span>
+                      </button>
                     ) : (
-                      <div className="pt-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            markAttempted('calc', currentCalc.id);
-                            setShowCalcAnswer(true);
-                          }}
-                          data-tone="blue"
-                          className="paper-btn is-active"
-                        >
-                          展开分步解答与采分点（Space）
-                        </button>
+                      <div className="space-y-5">
+                        <hr className="book-divider" />
+                        <div className="space-y-2.5">
+                          <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 tracking-wide">
+                            参考分步解答
+                          </div>
+                          <div className="text-[1em] leading-relaxed text-slate-800 dark:text-slate-200">
+                            <MarkdownViewer content={currentCalc.sampleAnswer} />
+                          </div>
+                        </div>
+
+                        {currentCalc.rubricPoints && currentCalc.rubricPoints.length > 0 && (
+                          <>
+                            <hr className="book-divider" />
+                            <div className="space-y-2">
+                              <div className="text-xs font-bold text-amber-700 dark:text-amber-300">
+                                分步采分点（共 {currentCalc.totalPoints} 分）
+                              </div>
+                              <div className="divide-y divide-dashed divide-stone-300/70 dark:divide-stone-700/70">
+                                {currentCalc.rubricPoints.map((r, rIdx) => (
+                                  <div
+                                    key={rIdx}
+                                    className="flex items-start gap-2 py-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300"
+                                  >
+                                    <span className="font-mono font-bold text-amber-600 dark:text-amber-400 shrink-0">
+                                      {rIdx + 1}.
+                                    </span>
+                                    <span className="flex-1 leading-relaxed">
+                                      <MathText text={r} />
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </>
+                        )}
                       </div>
                     )}
                   </div>
@@ -1927,26 +1967,56 @@ export const PracticeCanvas: React.FC<PracticeCanvasProps> = ({
                       </div>
                     </div>
 
-                    {showEssayAnswer ? (
-                      <>
-                        <hr className="book-divider" />
-                        <div className="space-y-3 text-[0.95em]">
-                          <MarkdownViewer content={currentEssay.sampleAnswer} />
-                        </div>
-                      </>
+                    {!showEssayAnswer ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          markAttempted('essay', currentEssay.id);
+                          setShowEssayAnswer(true);
+                        }}
+                        className="w-full py-4 border-y border-dashed border-stone-300/80 dark:border-stone-700/80 text-center cursor-pointer hover:bg-stone-50/40 dark:hover:bg-stone-800/30 transition"
+                      >
+                        <span className="text-sm text-stone-600 dark:text-stone-400 font-medium">
+                          展开参考答案
+                        </span>
+                      </button>
                     ) : (
-                      <div className="pt-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            markAttempted('essay', currentEssay.id);
-                            setShowEssayAnswer(true);
-                          }}
-                          data-tone="blue"
-                          className="paper-btn is-active"
-                        >
-                          展开参考论述框架（Space）
-                        </button>
+                      <div className="space-y-5">
+                        <hr className="book-divider" />
+                        <div className="space-y-2.5">
+                          <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 tracking-wide">
+                            参考答案框架
+                          </div>
+                          <div className="text-[1em] leading-relaxed text-slate-800 dark:text-slate-200">
+                            <MarkdownViewer content={currentEssay.sampleAnswer} />
+                          </div>
+                        </div>
+
+                        {currentEssay.rubric && currentEssay.rubric.length > 0 && (
+                          <>
+                            <hr className="book-divider" />
+                            <div className="space-y-2">
+                              <div className="text-xs font-bold text-amber-700 dark:text-amber-300">
+                                分小问采分标准（共 {currentEssay.totalPoints} 分）
+                              </div>
+                              <div className="divide-y divide-dashed divide-stone-300/70 dark:divide-stone-700/70">
+                                {currentEssay.rubric.map((r, rIdx) => (
+                                  <div
+                                    key={rIdx}
+                                    className="flex items-start gap-2 py-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300"
+                                  >
+                                    <span className="font-mono font-bold text-indigo-700 dark:text-indigo-300 shrink-0">
+                                      {rIdx + 1}.
+                                    </span>
+                                    <span className="flex-1 leading-relaxed">
+                                      <MathText text={r} />
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </>
+                        )}
                       </div>
                     )}
                   </div>

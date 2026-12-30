@@ -123,6 +123,18 @@ for (const tab of ['terms', 'choice', 'multi', 'tf', 'calc', 'essay'] as const) 
   check(html.includes('paper-seg-item is-active'), `PracticeCanvas[${tab}] uses .paper-seg-item.is-active`);
   check(html.includes('已掌握:') && html.includes('已收藏:'), `PracticeCanvas[${tab}] renders T2 right stats`);
   check(html.includes('data-stylus-toolbar="true"'), `PracticeCanvas[${tab}] renders L4 StylusOverlay toolbar`);
+  if (tab === 'terms') {
+    check(
+      html.includes('查看定义') && !html.includes('查看参考定义') && html.includes('名词解释 #'),
+      'PracticeCanvas[terms] uses centered flashcard style (no blue reveal button)'
+    );
+  }
+  if (tab === 'calc') {
+    check(html.includes('展开分步解答与公式推导'), 'PracticeCanvas[calc] uses dashed full-width reveal bar');
+  }
+  if (tab === 'essay') {
+    check(html.includes('展开参考答案'), 'PracticeCanvas[essay] uses dashed full-width reveal bar');
+  }
   if (tab === 'tf') {
     check(html.includes('错 3 次') && html.includes('重做本题'), 'PracticeCanvas[tf] displays 错 N 次 & 重做本题 in L4 bar');
   }
