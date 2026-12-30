@@ -11,15 +11,15 @@ export const SOURCE_BADGE_CLASSES: Record<QuestionSourceCategory, string> = {
     'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
   textbook_core:
     'bg-amber-500/12 text-amber-800 dark:text-amber-300',
-  mock_synthesis:
-    'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
+  university_bank:
+    'bg-teal-500/12 text-teal-700 dark:text-teal-300',
 };
 
 export const SOURCE_TEXT_CLASSES: Record<QuestionSourceCategory, string> = {
   syllabus_focus: 'text-rose-700 dark:text-rose-300',
   course_ppt: 'text-indigo-700 dark:text-indigo-300',
   textbook_core: 'text-amber-700 dark:text-amber-300',
-  mock_synthesis: 'text-emerald-700 dark:text-emerald-300',
+  university_bank: 'text-teal-700 dark:text-teal-300',
 };
 
 const SOURCE_DOT_CLASSES: Record<SourceFilter, string> = {
@@ -27,14 +27,14 @@ const SOURCE_DOT_CLASSES: Record<SourceFilter, string> = {
   syllabus_focus: 'bg-rose-500',
   course_ppt: 'bg-indigo-500',
   textbook_core: 'bg-amber-500',
-  mock_synthesis: 'bg-emerald-500',
+  university_bank: 'bg-teal-500',
 };
 
 const SOURCE_TONE_MAP: Record<QuestionSourceCategory, string> = {
   syllabus_focus: 'rose',
   course_ppt: 'indigo',
   textbook_core: 'amber',
-  mock_synthesis: 'green',
+  university_bank: 'teal',
 };
 
 export function getSourceBadgeClasses(category?: QuestionSourceCategory): string {
@@ -56,7 +56,7 @@ const SOURCE_OPTIONS: { id: SourceFilter; label: string; shortLabel: string }[] 
   { id: 'syllabus_focus', label: QUESTION_SOURCE_LABELS.syllabus_focus, shortLabel: '重点' },
   { id: 'course_ppt', label: QUESTION_SOURCE_LABELS.course_ppt, shortLabel: '课件' },
   { id: 'textbook_core', label: QUESTION_SOURCE_LABELS.textbook_core, shortLabel: '教材' },
-  { id: 'mock_synthesis', label: QUESTION_SOURCE_LABELS.mock_synthesis, shortLabel: '仿真' },
+  { id: 'university_bank', label: QUESTION_SOURCE_LABELS.university_bank, shortLabel: '题库' },
 ];
 
 export interface SourceSelectProps {

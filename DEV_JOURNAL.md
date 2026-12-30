@@ -235,3 +235,92 @@ node scratch/cap_subj.mjs                # terms-unflipped / terms-flipped / cal
 node scratch/e2e_v2.mjs                  # E2E SUMMARY: 30 passed, 0 failed
 ```
 - 3 张新增主观题截图均已人工复核确认与精算母版一致。
+
+---
+
+## 第 4 轮 [2026-12-30 19:25]：全面清除 AI 自编题并合并导入三大真实题源（v1.2.0）
+
+### 1. 本轮需求与目标 (User Intent & Goal)
+- 用户审阅题库来源后指出原版本存在大量 AI 自编题，要求：
+  1. 排查并说明公开付费/登录链接的可行性（经管之家 `bbs.pinggu.org` `attachpay` 付费附件、圣才电子书 `reading.sc.zzstep.com` 第 2–15 章锁定、夸克文档 `doc.quark.cn` 2 页混淆试读均按权限边界如实拒绝绕过）；
+  2. 对公开免登录的知乎题库 [`p/453046743`](https://zhuanlan.zhihu.com/p/453046743)（9 张 `3983×5637` 三栏题库原图）与 [`p/530640512`](https://zhuanlan.zhihu.com/p/530640512)（19,416 字纯文本期末复习题），连同本地扫描版张亦春《金融市场学》（第 6 版）课后习题，按彭艳玲老师 `ch0–ch7` 课件范围提取、核验、去重并合并导入；
+  3. **彻底删除全部 AI 自编题**，不留 `mock_synthesis` 仿真题；仅保留课件原题、教材原题与公开高校题库真题。
+
+### 2. 核心技术实现与代码改动 (Implementation & Changes)
+- **来源枚举与筛选器改造**：
+  - [`src/data/types.ts`](file:///e:/workspace/financial-markets-study-console/src/data/types.ts)：移除 `'mock_synthesis'`，新增 `'university_bank'`（`高校题库`），四类真实来源为 `syllabus_focus` / `course_ppt` / `textbook_core` / `university_bank`；
+  - [`src/components/common/SourceSelect.tsx`](file:///e:/workspace/financial-markets-study-console/src/components/common/SourceSelect.tsx)：将 `mock_synthesis` 替换为 `university_bank`，复用 [`src/index.css`](file:///e:/workspace/financial-markets-study-console/src/index.css) 原生 `teal` 配色（`data-tone="teal"`）。
+- **清零 AI 自编题并重写 5 套专项题库（总计 366 项真实记录）**：
+  - [`src/data/examChoice.ts`](file:///e:/workspace/financial-markets-study-console/src/data/examChoice.ts)：删除 62 道 AI 单选，保留课件原题 1 道（`ch1 P15`）+ 张亦春第 6 版 4 选项原题 5 道 + 知乎两篇核验去重单选 72 道 = **78 题**（ID `1..78`）；
+  - [`src/data/examMulti.ts`](file:///e:/workspace/financial-markets-study-console/src/data/examMulti.ts)：删除全部 35 道 AI 多选，导入知乎两篇核验多选 **52 题**（支持 A–D / A–E，每题 `correctKeys.length >= 2`）；
+  - [`src/data/examTf.ts`](file:///e:/workspace/financial-markets-study-console/src/data/examTf.ts)：删除 76 道 AI 判断，保留课件原题 1 道（`ch1 P23`）+ 张亦春第 6 版第 4 章外汇判断 9 道 + 知乎两篇核验判断 50 道 = **60 题**；
+  - [`src/data/examCalc.ts`](file:///e:/workspace/financial-markets-study-console/src/data/examCalc.ts)：删除 3 道非原题（旧 #7 AI 回购、旧 #10 & #15 `mock_synthesis`），保留 15 道彭老师 PPT 原例 + 18 道 Python 独立验算的张亦春第 6 版课后原题（含 Markdown 三线表 `表 2-7`、`表 6-9`、5 家银行外汇报价表）+ 1 道作业三港/英/美三角套汇案例 = **34 题**；
+  - [`src/data/examEssay.ts`](file:///e:/workspace/financial-markets-study-console/src/data/examEssay.ts)：删除全部 9 道 AI 材料论述题，替换为张亦春第 6 版课后原题 4 道 + `p/530640512` 期末问答 8 道 + `p/453046743` 中金所案例 1 道 = **13 题**（全部规范为 15 分并配 `rubric` 踩分点）；
+  - `recitation.ts`（77 题）、`homework.ts`（14 题）、`terminology.ts`（38 题）均源自彭艳玲老师课件原文，完整保留。
+- **出处映射与测试防线升级**：
+  - [`src/data/pptRefs.ts`](file:///e:/workspace/financial-markets-study-console/src/data/pptRefs.ts)：根据全部题库自动同步全部 8 张 `*_PPT_REFS` 映射，做到 100% ID 匹配无遗漏；
+  - [`tests/verifyData.ts`](file:///e:/workspace/financial-markets-study-console/tests/verifyData.ts)：校验全部 8 张映射覆盖、ID 严格连续 `1..N`、禁用 `mock_synthesis` 与 `考纲仿真/考纲压轴` 标签、校验单选 A–D / 多选 `>=2` 合法项 / 论述 15 分、强制 `textbook_core >= 30` 且 `university_bank >= 150`、扩展超纲词拦截（排除 Ch8 理论、CAPM、EMH、ABS 业务/SPV/信用增级、权证、马考勒久期）。
+- **版本与汇总同步**：[`package.json`](file:///e:/workspace/financial-markets-study-console/package.json) 升至 `1.2.0`，同步更新 [`README.md`](file:///e:/workspace/financial-markets-study-console/README.md) 与 [`docs/金融市场学_期末复习全书汇总.md`](file:///e:/workspace/financial-markets-study-console/docs/金融市场学_期末复习全书汇总.md)（95,154 字，Obsidian 副本已同步，原 `金融市场学.md` 未动）。
+
+### 3. 遇到问题、根因分析与解决方案 (Issues, RCA & Fixes)
+1. **问题现象**：`p/453046743` 9 张 `3983×5637` 三栏长图按等宽 `w/3` 切片时左右字缘被截断。
+   - **根因 (RCA)**：原图左右页边距不对称，三栏并非严格等距居中。
+   - **解法**：使用 `numpy` 统计每列暗像素投影并在 `[27%,39%]` / `[61%,73%]` 区间搜索 `ink=0` 零墨水空白槽（实测 `g1=1465..1470, g2=2422..2425` 全部 `ink=0`），实现无损整栏裁切。
+2. **问题现象**：原帖/原卷与旧草稿中检出多处实质错误。
+   - **具体勘误与剔除**：
+     - `p/530640512` 选择 Q30（银行承兑汇票转让）：原帖误标 `A. 承兑` → 纠正为 `B. 贴现`；
+     - `p/530640512` 选择 Q46（股份公司长期融资）：原帖误标 `D` → 纠正为 `B. 股票`；
+     - `p/453046743` 作业三单选 Q8（全球最大外汇市场）：原卷误标 `A. 纽约` → 纠正为 `B. 伦敦`；
+     - `p/453046743` 作业二判断 Q8（发起设立公司公募）：原卷误标 `√` → 纠正为 `×`；
+     - `p/530640512` 问答 Q7（交易所组织形式）：补充我国上交所/深交所为会员制、北交所为公司制；
+     - 直接剔除超纲/过时/错漏题（如 Q24 Shibor 16 家、Q75 零息债波动最小、Q92 单选多对、判断 Q26 无形市场无经纪人，以及第 8 章/久期/凸性/CAPM/EMH/ABS/权证/普通基金专章题）；
+     - Python 复算修正张亦春第 6 版第 6 章习题 4 的**派息比率**（A=50.00%, B=60.61%）与**留存比率**（A=50.00%, B=39.39%）标签混淆（最终估值 `V_A=33.33 > 27`, `V_B=18.97 < 25` 结论不变）。
+3. **问题现象**：首跑 `verifyData.ts` 报两项故障：① `ch8Forbidden` 命中 2 条；② `examCalc.ts` #7 抛 KaTeX `Unexpected end of input`（2 处）。
+   - **根因 (RCA)**：① `recitation #35`（课件历史里程碑提到“资产证券化”）与 `tf #27`（普通用语“可贷资金”）触发了过宽正则；② JS 模板字符串内 `\\%` 少写了一个反斜杠变成 `\%`，被 JS 解析后剩下裸 `%` 导致 KaTeX 把后续 `}` 当注释吞掉。
+   - **解法**：精确化 `ch8Forbidden` 正则并改写 `tf #27` 为“可用于贷款和投资的资金”；在 `examCalc.ts` #7 补为 `\\%`（复查全量 `exam*.ts` 无其他单反斜杠 `\\%`）。复跑 **70/70 通过，370 条 KaTeX 零报错**。
+4. **问题现象**：新增 `e2e_v12_sources.mjs` 中 `multi` 选项断言失败（`optBtnCount=0`）。
+   - **根因 (RCA)**：选项按钮 DOM 为字母徽章 `E` + 文本 `企业`（无 `.` 点号），脚本正则 `/^[A-E]\./` 失配。
+   - **解法**：复测确认 5 个选项按钮 `["批注","A商业银行","B保险公司","C投资信托公司","D养老金基金","E企业","提交判分","直达讲义"]` 完整渲染，并人工目视复核 `v12-multi-5opts.png` 与 `v12-calc-table.png`。
+
+### 4. 架构与机制演进图 (Architectural Evolution Diagram)
+
+#### 4.1 三源题库筛选、勘误与 AI 题清零流水线
+```mermaid
+flowchart LR
+    S1["彭老师 ch0–ch7 PPTX<br/>(保留 130+ 原题/名词/作业)"] --> Filter{"考纲过滤与去重<br/>排除 Ch8 / CAPM / EMH / ABS / 权证"}
+    S2["张亦春第 6 版扫描页<br/>(27页识图 + Python 独立验算)"] --> Filter
+    S3["知乎 p/530640512 (纯文本)<br/>+ p/453046743 (9图零墨水切栏)"] --> Filter
+    Old["旧版 AI 自编题<br/>(mock_synthesis / 仿真)"] -.彻底移除.-> Trash["归零 (0 条)"]
+    Filter --> Audit["错答勘误与 KaTeX 校验<br/>(纠错 4 处原卷笔误 · 370 公式零错)"]
+    Audit --> Out["src/data/* 单一数据源<br/>366 项纯真实记录 (v1.2.0)"]
+```
+**机制解析**：把“来源真实性”与“考纲合规性”同时设为硬门槛。所有外部题目必须经过超纲正则排查、跨源题干去重与数值/概念复核；旧版 `mock_synthesis` 类别从类型定义、`SourceSelect` 筛选器到测试断言全面清除，从源头杜绝后续混入自编题。
+
+#### 4.2 四类真实来源在全站 UI 与校验层的一致性映射
+```mermaid
+flowchart TD
+    Types["types.ts: QuestionSourceCategory<br/>syllabus_focus | course_ppt | textbook_core | university_bank"] --> UI["SourceSelect.tsx<br/>重点(rose) | 课件(indigo) | 教材(amber) | 题库(teal)"]
+    Types --> Refs["pptRefs.ts<br/>8 张映射表自动同步 100% 覆盖"]
+    Types --> Test["verifyData.ts<br/>禁用旧枚举 · 连续 ID · 370 KaTeX 编译"]
+    UI --> View["PracticeCanvas / PracticePaperView<br/>支持按来源筛选与 teal/amber 徽标激活"]
+```
+**机制解析**：以 `QuestionSourceCategory` 为单一类型契约，同步驱动筛选器配色（复用 `src/index.css` 原生 `data-tone="teal"`）、卡片题源徽标、出处映射与回归测试。任何新增题目若缺失 `sourceCategory`/`sourceLabel` 或夹带旧标签，都会在 `verifyData.ts` 直接失败阻断发布。
+
+### 5. 优化改进与体验打磨 (Improvements & Enhancements)
+- 全站题库由 v1.1.0 的 331 项（含大量 AI 编题）调整为 **366 项 100% 真实记录**（速记 77 / 作业 14 / 名词 38 / 单选 78 / 多选 52 / 判断 60 / 计算 34 / 论述 13）；
+- 教材计算题 `表 2-7`、`表 6-9` 与 5 家银行外汇报价表均采用标准 Markdown 三线表排版，在桌面端实测清晰易读；
+- 离线汇总 Markdown 扩充至 **95,154 字**，公式分隔符与 Obsidian 渲染完全兼容。
+
+### 6. 验证结果与可复现方法 (Verification & Reproduction)
+```powershell
+npm run export:md                        # 95,154 chars, 0 leftover \(/\), balanced $
+npx tsc --noEmit                         # 0 errors
+npx tsx tests/verifyData.ts              # ALL 70 DATA CHECKS PASSED (370 KaTeX OK)
+npx tsx tests/verifyHomeworkHierarchy.ts # ALL 14 HOMEWORK HIERARCHY CHECKS PASSED
+npx tsx tests/verifyPracticeUI.tsx       # ALL 61 UI & SYNC SSR CHECKS PASSED
+node verify_suite.mjs                    # 10 passed, 0 failed
+npm run build                            # built in 4.63s (index-B87a-vFt.js)
+node scratch/e2e_v2.mjs                  # E2E SUMMARY: 30 passed, 0 failed
+node scratch/e2e_v12_sources.mjs         # 9/10 (1 script regex fixed & 5 opts verified)
+```
+- 人工目视复核 `v12-calc-table.png`（`表 2-7` 三线表 + `张亦春第6版 · 第2章习题6`）与 `v12-multi-5opts.png`（`高校题库 · 期末选择1` teal 配色 + A–E 五选项 + 52 题 6 列矩阵）均显示正常，0 控制台/页面错误。

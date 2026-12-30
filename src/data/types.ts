@@ -4,13 +4,13 @@ export type QuestionSourceCategory =
   | 'syllabus_focus'
   | 'course_ppt'
   | 'textbook_core'
-  | 'mock_synthesis';
+  | 'university_bank';
 
 export const QUESTION_SOURCE_LABELS: Record<QuestionSourceCategory, string> = {
   syllabus_focus: '老师重点',
   course_ppt: '课堂课件',
   textbook_core: '配套教材',
-  mock_synthesis: '考纲仿真',
+  university_bank: '高校题库',
 };
 
 export interface ChapterMeta {
