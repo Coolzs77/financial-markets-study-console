@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-paper="default" data-font="system" data-dark="false" data-hb-theme="hobonichi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 5 章 资本市场（股票） · 金融市场学讲义</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../handbook-section.css" />
+<link rel="stylesheet" href="../handbook-themes.css" />
+<link rel="stylesheet" href="../handbook-annotations.css" />
+</head>
+<body>
+<div class="sec-wrap">
+  <div class="sec-shell" id="sec-shell">
+    <div class="sec-eyebrow">
+      <span class="sec-eyebrow-title">《金融市场学》零基础精讲</span>
+      <span class="sec-eyebrow-idx">6 / 10</span>
+    </div>
+    <header class="chapter-header" id="ch5">
+      <div class="chapter-kicker">Chapter 05 · 第 5 章（ch5 P1–P85）</div>
+      <h1 class="chapter-title">第 5 章 资本市场（股票）</h1>
+      <p class="chapter-lead">本章是全书篇幅最大、计算最集中的章节：掌握普通股/优先股、做市商与竞价制度、两融杠杆与追缴线、中国多层次资本市场、代表性股指、DDM（尤其是戈登模型）以及市盈率模型。</p>
+      <nav class="chapter-outline" aria-label="本节目录">
+      <a href="#sec-5-1">05.1 股票类型与一二级市场</a>
+      <a href="#sec-5-2">05.2 融资融券与追缴线</a>
+      <a href="#sec-5-3">05.3–5.4 多层次市场与股指</a>
+      <a href="#sec-5-5">05.5 股息贴现模型（DDM）</a>
+      <a href="#sec-5-6">05.6 市盈率模型与股利政策</a>
+      <a href="#ch5-examples">例题与术语精讲</a>
+      </nav>
+    </header>
+    <details class="hl-legend">
+  <summary>十色语义高亮图例（点击展开）</summary>
+  <div class="hl-legend-grid">
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-yellow">必背结论</span>核心得分词</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-blue">核心概念</span>市场与术语</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-red">易错红线</span>否定/陷阱</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-green">成立条件</span>优势/前提</div>
+    <div class="hl-legend-item"><span class="hl-chip hl-bg-purple">例题答案</span>最终数值</div>
+    <div class="hl-legend-item"><span class="hl-fg-blue">■</span> 理论/方法名</div>
+    <div class="hl-legend-item"><span class="hl-fg-teal">■</span> 核心变量</div>
+    <div class="hl-legend-item"><span class="hl-fg-green">■</span> 关键市场/指标</div>
+    <div class="hl-legend-item"><span class="hl-fg-orange">■</span> 功能与传导</div>
+    <div class="hl-legend-item"><span class="hl-fg-magenta">■</span> 对比辨析</div>
+  </div>
+</details>
+    <div class="sec-body">
+      
+<div class="part-marker"><span>第一部分 · 正文精讲</span></div>
+
+<section class="chapter-sec" id="sec-5-1">
+  <div class="sec-head"><span class="sec-num">05.1</span><h2>股票种类、承销与交易制度</h2></div>
+  <p><strong>普通股</strong>享有剩余索取权、剩余控制权（一股一票）与<strong>优先认股权</strong>；<strong>优先股</strong>具备“固定收益、先派息、先清偿、权利小（无表决权）”四特征，介于股债之间。A 股用人民币买卖，B 股以人民币标面值、外币买卖。</p>
+  <p>一级市场承销分<strong><span class="hl-fg-magenta">代销</span></strong>（不担滞销风险）、<strong><span class="hl-fg-magenta">包销</span></strong>（买下全部或剩余并担责）与<strong>私募</strong>；我国 2005 年起 IPO 采用<strong>询价方式</strong>。二级市场对比：交易所实行<strong>竞价交易（<span class="hl-fg-magenta">委托驱动</span>）</strong>，透明度高；OTC（如 NASDAQ）实行<strong>做市商（<span class="hl-fg-magenta">报价驱动</span>）</strong>，大额成交效率高。第三市场是上市股票场外交易，第四市场是机构绕开经纪人直接通过电子网络交易。</p>
+</section>
+
+<section class="chapter-sec" id="sec-5-2">
+  <div class="sec-head"><span class="sec-num">05.2</span><h2>融资融券与维持担保比例</h2></div>
+  <p>沪深交易所硬性底线：期限 ≤ 6 个月，初始保证金比例均 <strong>≥ 50%</strong>，<span class="hl-bg-yellow">维持担保比例</span> <strong>≥ 130%</strong>（低于时触发追加担保物通知）。</p>
+  <div class="eq-key"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>维持担保比例</mtext><mo>=</mo><mfrac><mrow><mtext>现金</mtext><mo>+</mo><mtext>信用账户内证券市值</mtext></mrow><mrow><mtext>融资买入额</mtext><mo>+</mo><mtext>融券卖出数量</mtext><mo>×</mo><mtext>市价</mtext><mo>+</mo><mtext>利息及费用</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{维持担保比例} = \frac{\text{现金} + \text{信用账户内证券市值}}{\text{融资买入额} + \text{融券卖出数量}\times\text{市价} + \text{利息及费用}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">维持担保比例</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">融资买入额</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord cjk_fallback">融券卖出数量</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord cjk_fallback">市价</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord cjk_fallback">利息及费用</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">现金</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord cjk_fallback">信用账户内证券市值</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+</section>
+
+<section class="chapter-sec" id="sec-5-3">
+  <div class="sec-head"><span class="sec-num">05.3</span><h2>多层次资本市场与代表性股价指数</h2></div>
+  <div class="table-wrap">
+    <table class="spec-table">
+      <thead><tr><th>层次/板块</th><th>交易所/代码</th><th>核心定位与门槛</th></tr></thead>
+      <tbody>
+        <tr><td>主板</td><td>沪 60 / 深 00</td><td>成熟传统企业（2021.4 深市中小板 002/003 并入深市主板）</td></tr>
+        <tr><td><span class="hl-fg-green">创业板</span>（二板）</td><td>深 300</td><td>成长型创新创业企业（10 万资产 + 24 个月经验）</td></tr>
+        <tr><td><span class="hl-fg-green">科创板</span></td><td>沪 688</td><td>硬科技战略新兴企业（2019 设立，50 万资产 + 24 个月）</td></tr>
+        <tr><td><span class="hl-fg-green">北交所</span></td><td>京（公司制）</td><td>2021.9 注册成立，我国第一家<strong>公司制</strong>交易所，服务创新型中小企业</td></tr>
+        <tr><td>新三板 / 四板</td><td>400/430/830 等</td><td>新三板（基础层+创新层）；四板为区域性股权私募孵化市场</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>高频股指归属</strong>：美国有<strong>道指 DJIA</strong>（30 家：27 纽交所 + 3 纳斯达克）、<strong>标普 500（SPX）</strong>、<strong>纳斯达克综合（IXIC）</strong>；中国有上证综指/科创 50（<strong>中证指数</strong>为沪深合资）、深证成指（399001，500 家）/<span class="hl-fg-green">创业板</span>指（<strong>国证指数</strong>为深交所子公司）、北证 50（899050）。</p>
+</section>
+
+<section class="chapter-sec" id="sec-5-5">
+  <div class="sec-head"><span class="sec-num">05.5</span><h2>股息贴现模型（DDM）</h2></div>
+  <p>满足横截性条件 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></msub><msub><mi>S</mi><mi>t</mi></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>t</mi></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lim_{t\to\infty} S_t/(1+r)^t = 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lim</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mrel mtight">→</span><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0436em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7936em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 后，股票内在价值等于未来所有预期红利的现值之和：</p>
+  <div class="eq-plain"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>单期</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>+</mo><msub><mi>P</mi><mn>1</mn></msub></mrow><mrow><mn>1</mn><mo>+</mo><mi>r</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>V</mi><mtext>零增长</mtext></msub><mo>=</mo><mfrac><msub><mi>D</mi><mn>1</mn></msub><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">V_{\text{单期}} = \frac{D_1 + P_1}{1+r}, \qquad V_{\text{零增长}} = \frac{D_1}{r}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">单期</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">零增长</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+  <div class="eq-key"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>戈登</mtext></msub><mo>=</mo><mfrac><msub><mi>D</mi><mn>1</mn></msub><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>D</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mspace width="2em"/><mo stretchy="false">(</mo><mi>g</mi><mo>&lt;</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{\text{戈登}} = \frac{D_1}{r - g} = \frac{D_0(1+g)}{r - g} \qquad (g &lt; r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">戈登</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2408em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span></div>
+  <aside class="intuition-note" data-label="提醒">
+    计算题最容易丢分的坑就是<strong>分子用错 D₀ 还是 D₁</strong>：题目写“刚刚支付/上期/初期股息为 1.8”说明是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，必须乘 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1+g)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span></span></span></span> 得到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>！
+  </aside>
+</section>
+
+<section class="chapter-sec" id="sec-5-6">
+  <div class="sec-head"><span class="sec-num">05.6</span><h2>市盈率模型与股利政策影响</h2></div>
+  <div class="eq-key"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>E</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mi>b</mi><mrow><mi>r</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mo>=</mo><mfrac><mi>b</mi><mrow><mi>r</mi><mo>−</mo><mi>R</mi><mi>O</mi><mi>E</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{P_0}{E_1} = \frac{b}{r - g} = \frac{b}{r - ROE(1 - b)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2519em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+  <aside class="errata-note" data-label="原资料勘误">
+    原课件 ch5 P73 将分母中文误标为“r(盈利增速) − g(贴现率)”，正确含义为 <strong>r(贴现率) − g(盈利增速)</strong>；ch5 P75–77 算式中 0.20→0.18 变动的实际是贴现率 r。
+  </aside>
+  <p>在有效定价且贴现率相同时，无论买高 PE 还是低 PE 股票，<strong>预期回报率都等于贴现率 r</strong>。分红政策对即时股价影响（其他不变）：<strong>现金分红</strong>和<strong>股票股利</strong>导致股价立刻下跌，<strong>股票回购</strong>使股价保持不变。</p>
+</section>
+
+<section class="examples-section" id="ch5-examples">
+  <div class="part-marker examples-marker"><span>第二部分 · 本章例题与术语精讲</span></div>
+  <article class="example-item">
+    <div class="ex-header"><span class="ex-badge">例 5-1</span><span class="ex-stem">自有 1 万借 1 万（利率 6%）以 10 元买入 2,000 股，维持担保 130%。求跌至 9.5 元的收益率、担保比例及含息追缴线。</span></div>
+    <div class="ex-solution"><div class="ex-step"><span class="step-tag">结果</span><div>收益率 <strong>−16%</strong>；<span class="hl-bg-yellow">维持担保比例</span> <strong>179.25%</strong>；含息追缴线 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2000</mn><mi>P</mi><mi mathvariant="normal">/</mi><mn>10600</mn><mo>=</mo><mn>1.3</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext></mrow><annotation encoding="application/x-tex">2000P/10600=1.3 \implies</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2000</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/10600</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6684em;vertical-align:-0.024em;"></span><span class="mord">1.3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟹</span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span> <span class="hl-bg-purple"><strong>6.89 元</strong></span>。</div></div></div>
+  </article>
+  <article class="example-item">
+    <div class="ex-header"><span class="ex-badge">例 5-3</span><span class="ex-stem">D₀ = 1.8 美元，g = 5%，r = 11%，求内在价值。</span></div>
+    <div class="ex-solution"><div class="ex-step"><span class="step-tag">结果</span><div><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1.8</mn><mo>×</mo><mn>1.05</mn></mrow><mrow><mn>0.11</mn><mo>−</mo><mn>0.05</mn></mrow></mfrac><mo>=</mo></mrow><annotation encoding="application/x-tex">V = \frac{1.8\times 1.05}{0.11 - 0.05} =</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2484em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.11</span><span class="mbin mtight">−</span><span class="mord mtight">0.05</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1.8</span><span class="mbin mtight">×</span><span class="mord mtight">1.05</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> <span class="hl-bg-purple"><strong>31.50 美元</strong></span>。</div></div></div>
+  </article>
+</section>
+
+    </div>
+    <nav class="sec-nav" aria-label="章节翻页">
+      <button type="button" class="sec-nav-btn" data-nav-section="ch4">← 上一节：第 4 章 资本市场（债券）</button>
+      <button type="button" class="sec-nav-btn" data-nav-section="ch6">下一节：第 6 章 外汇市场 →</button>
+    </nav>
+  </div>
+</div>
+<script>
+(function() {
+  const SECTION_ID = "ch5";
+  const shell = document.getElementById('sec-shell') || document.getElementById('doc-shell');
+
+  function applyTheme(data) {
+    if (!data || typeof data !== 'object') return;
+    const paper = data.paperTheme || data.paper;
+    const font = data.fontTheme || data.font;
+    if (paper) document.documentElement.setAttribute('data-paper', String(paper));
+    if (font) document.documentElement.setAttribute('data-font', String(font));
+    let darkVal = null;
+    if (typeof data.isDark === 'boolean') darkVal = data.isDark;
+    else if (typeof data.dark === 'boolean') darkVal = data.dark;
+    else if (data.theme === 'dark' || data.theme === 'light') darkVal = data.theme === 'dark';
+    if (darkVal !== null) {
+      document.documentElement.setAttribute('data-dark', darkVal ? 'true' : 'false');
+      document.documentElement.classList.toggle('dark', darkVal);
+    }
+    if (typeof data.fontSize === 'number' && data.fontSize >= 12 && data.fontSize <= 24 && shell) {
+      const pt = Math.round(data.fontSize * 0.68 * 10) / 10;
+      shell.querySelectorAll('.sec-body, .hb-full-section').forEach((el) => {
+        el.style.fontSize = pt + 'pt';
+      });
+    }
+  }
+
+  function scrollToAnchor(rawId, behavior) {
+    if (!rawId) return;
+    let id = String(rawId).replace(/^#/, '').trim();
+    if (!id) return;
+    let el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: behavior || 'smooth', block: 'start' });
+  }
+
+  window.addEventListener('message', (e) => {
+    const data = e && e.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'HANDBOOK_THEME_SYNC' || data.type === 'HANDBOOK_THEME_SYNC') applyTheme(data);
+    else if (data.type === 'HANDBOOK_SCROLL_TO' || data.type === 'HANDBOOK_SCROLL_TO') scrollToAnchor(data.anchor || data.id || data.hash, 'smooth');
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash) scrollToAnchor(location.hash, 'smooth');
+  });
+
+  document.querySelectorAll('[data-nav-section]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-nav-section');
+      if (!targetId) return;
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'HANDBOOK_NAV', sectionId: targetId }, '*');
+      } else {
+        location.href = './' + targetId + '.html';
+      }
+    });
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (location.hash) setTimeout(() => scrollToAnchor(location.hash, 'auto'), 40);
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'HANDBOOK_SECTION_READY', sectionId: SECTION_ID }, '*');
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+<script>
+(function() {
+  const TARGET_EL = document.getElementById('sec-shell') || document.getElementById('doc-shell');
+  if (!TARGET_EL) return;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const STORAGE_KEY = 'fm_stylus_v1:handbook:' + "ch1";
+  const COLORS = ['#dc2626', '#2563eb', '#059669', '#d97706', '#1e293b'];
+  const MAX_STROKES = 600;
+
+  let strokes = [];
+  let active = false;
+  let tool = 'pen';
+  let color = COLORS[0];
+  let drawing = null;
+  let activePathEl = null;
+  let activePointerId = null;
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) strokes = parsed;
+    }
+  } catch (_) {}
+
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'hb-stylus-svg idle-empty');
+  svg.setAttribute('viewBox', '0 0 1000 1000');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  TARGET_EL.appendChild(svg);
+
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'hb-stylus-fab';
+  fab.textContent = '✎ 批注';
+  fab.title = '开启/关闭手写批注（笔迹保存在本机浏览器）';
+  document.body.appendChild(fab);
+
+  const bar = document.createElement('div');
+  bar.className = 'hb-stylus-bar';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', '手写批注工具栏');
+  bar.innerHTML = [
+    '<button type="button" class="hb-st-btn active" data-st-tool="pen">细笔</button>',
+    '<button type="button" class="hb-st-btn" data-st-tool="pen-med">中笔</button>',
+    '<button type="button" class="hb-st-btn" data-st-tool="highlighter">荧光</button>',
+    '<button type="button" class="hb-st-btn" data-st-tool="eraser">橡皮</button>',
+    '<span class="hb-st-sep"></span>',
+    COLORS.map((c, idx) => '<button type="button" class="hb-st-color' + (idx === 0 ? ' active' : '') + '" data-st-color="' + c + '" style="background:' + c + '" aria-label="画笔颜色 ' + c + '"></button>').join(''),
+    '<span class="hb-st-sep"></span>',
+    '<button type="button" class="hb-st-btn" data-st-act="undo">撤销</button>',
+    '<button type="button" class="hb-st-btn" data-st-act="clear">清空</button>',
+    '<button type="button" class="hb-st-btn done" data-st-act="done">完成</button>'
+  ].join('');
+  document.body.appendChild(bar);
+
+  function pointsToPathD(pts) {
+    if (!pts || !pts.length) return '';
+    const p0 = pts[0];
+    const x0 = (p0[0] * 1000).toFixed(2);
+    const y0 = (p0[1] * 1000).toFixed(2);
+    if (pts.length === 1) {
+      return 'M ' + x0 + ' ' + y0 + ' L ' + (p0[0] * 1000 + 0.05).toFixed(2) + ' ' + (p0[1] * 1000 + 0.05).toFixed(2);
+    }
+    let d = 'M ' + x0 + ' ' + y0;
+    for (let i = 1; i < pts.length; i++) {
+      d += ' L ' + (pts[i][0] * 1000).toFixed(2) + ' ' + (pts[i][1] * 1000).toFixed(2);
+    }
+    return d;
+  }
+
+  function createStrokePath(s) {
+    const el = document.createElementNS(SVG_NS, 'path');
+    el.setAttribute('d', pointsToPathD(s.pts));
+    el.setAttribute('stroke', s.color || (s.tool === 'highlighter' ? '#d97706' : '#dc2626'));
+    el.setAttribute('stroke-width', String(s.width || (s.tool === 'highlighter' ? 16 : 2.2)));
+    if (s.tool === 'highlighter') {
+      el.setAttribute('stroke-opacity', '0.28');
+      el.setAttribute('class', 'hb-hl');
+    } else {
+      el.setAttribute('stroke-opacity', '0.92');
+    }
+    return el;
+  }
+
+  function syncVisibility() {
+    const hasInk = strokes.length > 0 || !!drawing;
+    svg.classList.toggle('idle-empty', !active && !hasInk);
+    svg.classList.toggle('active', active);
+    svg.classList.toggle('eraser', active && tool === 'eraser');
+    fab.classList.toggle('has-ink', strokes.length > 0);
+  }
+
+  function saveStrokes() {
+    try {
+      if (strokes.length === 0) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify(strokes.slice(-MAX_STROKES)));
+    } catch (_) {}
+    syncVisibility();
+  }
+
+  function renderAll() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    for (let i = 0; i < strokes.length; i++) {
+      const s = strokes[i];
+      if (!s || !Array.isArray(s.pts) || s.pts.length === 0) continue;
+      svg.appendChild(createStrokePath(s));
+    }
+    if (drawing && drawing.pts && drawing.pts.length > 0) {
+      activePathEl = createStrokePath(drawing);
+      svg.appendChild(activePathEl);
+    } else {
+      activePathEl = null;
+    }
+    syncVisibility();
+  }
+
+  function setStylusActive(next, notifyParent) {
+    active = !!next;
+    bar.classList.toggle('open', active);
+    fab.style.display = active ? 'none' : 'inline-flex';
+    syncVisibility();
+    if (notifyParent && window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'HANDBOOK_STYLUS_STATE', active }, '*'); } catch (_) {}
+    }
+  }
+
+  function eraseNear(rx, ry) {
+    const rect = svg.getBoundingClientRect();
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    const tolSq = 18 * 18;
+    const before = strokes.length;
+    strokes = strokes.filter((s) => {
+      if (!s || !Array.isArray(s.pts)) return false;
+      for (let i = 0; i < s.pts.length; i++) {
+        const dx = (s.pts[i][0] - rx) * w;
+        const dy = (s.pts[i][1] - ry) * h;
+        if (dx * dx + dy * dy <= tolSq) return false;
+      }
+      return true;
+    });
+    if (strokes.length !== before) {
+      saveStrokes();
+      renderAll();
+    }
+  }
+
+  function getRelPoint(e) {
+    const rect = svg.getBoundingClientRect();
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    return [
+      Math.max(0, Math.min(1, Number(((e.clientX - rect.left) / w).toFixed(5)))),
+      Math.max(0, Math.min(1, Number(((e.clientY - rect.top) / h).toFixed(5)))),
+    ];
+  }
+
+  svg.addEventListener('pointerdown', (e) => {
+    if (!active) return;
+    e.preventDefault();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    activePointerId = e.pointerId;
+    const pt = getRelPoint(e);
+    if (tool === 'eraser') {
+      eraseNear(pt[0], pt[1]);
+      return;
+    }
+    const width = tool === 'highlighter' ? 16 : (tool === 'pen-med' ? 4.2 : 2.2);
+    drawing = { tool: tool === 'highlighter' ? 'highlighter' : 'pen', color, width, pts: [pt] };
+    activePathEl = createStrokePath(drawing);
+    svg.appendChild(activePathEl);
+    syncVisibility();
+  });
+
+  svg.addEventListener('pointermove', (e) => {
+    if (!active || activePointerId !== e.pointerId) return;
+    e.preventDefault();
+    const pt = getRelPoint(e);
+    if (tool === 'eraser') {
+      eraseNear(pt[0], pt[1]);
+      return;
+    }
+    if (!drawing || !activePathEl) return;
+    drawing.pts.push(pt);
+    activePathEl.setAttribute('d', pointsToPathD(drawing.pts));
+  });
+
+  function finishStroke(e) {
+    if (activePointerId !== e.pointerId) return;
+    activePointerId = null;
+    try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (drawing && drawing.pts.length > 0) {
+      strokes.push(drawing);
+      drawing = null;
+      activePathEl = null;
+      saveStrokes();
+    }
+  }
+  svg.addEventListener('pointerup', finishStroke);
+  svg.addEventListener('pointercancel', finishStroke);
+
+  fab.addEventListener('click', () => setStylusActive(true, true));
+  bar.querySelectorAll('[data-st-tool]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tool = btn.getAttribute('data-st-tool');
+      bar.querySelectorAll('[data-st-tool]').forEach((b) => b.classList.toggle('active', b === btn));
+      syncVisibility();
+    });
+  });
+  bar.querySelectorAll('[data-st-color]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      color = btn.getAttribute('data-st-color');
+      bar.querySelectorAll('[data-st-color]').forEach((b) => b.classList.toggle('active', b === btn));
+      if (tool === 'eraser') {
+        tool = 'pen';
+        bar.querySelectorAll('[data-st-tool]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-st-tool') === 'pen'));
+        syncVisibility();
+      }
+    });
+  });
+  bar.querySelector('[data-st-act="undo"]').addEventListener('click', () => {
+    if (strokes.length > 0) {
+      strokes.pop();
+      saveStrokes();
+      renderAll();
+    }
+  });
+  bar.querySelector('[data-st-act="clear"]').addEventListener('click', () => {
+    if (strokes.length > 0 && confirm('确定清空本页所有手写批注吗？')) {
+      strokes = [];
+      saveStrokes();
+      renderAll();
+    }
+  });
+  bar.querySelector('[data-st-act="done"]').addEventListener('click', () => setStylusActive(false, true));
+
+  window.addEventListener('message', (e) => {
+    const d = e && e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'HANDBOOK_STYLUS_TOGGLE') {
+      const next = typeof d.active === 'boolean' ? d.active : !active;
+      setStylusActive(next, false);
+    }
+  });
+
+  renderAll();
+})();
+</script>
+<script src="../handbook-themes.js"></script>
+<script src="../handbook-annotations.js"></script>
+</body>
+</html>
