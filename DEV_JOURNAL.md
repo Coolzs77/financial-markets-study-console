@@ -77,3 +77,102 @@ node verify_suite.mjs                    # 10 passed, 0 failed
 npm run build                            # built in ~10s
 ```
 - 真机 Chrome 双端 E2E 验收脚本：初跑 26/27 通过（唯一失败为 `/favicon.ico` 404），修补 favicon、移动端装订孔内边距与模考吸顶偏移后重测复核。
+
+---
+
+## 第 2 轮 [2026-12-30 17:40]：全面对齐标准控制台母版（修复 6 大类偏离与 3 处真机视觉瑕疵）
+
+### 1. 本轮需求与目标 (User Intent & Goal)
+- 用户检查上线后的 `v1.0.0` 发现“整体很乱、很没有规范”，明确要求对照同工作区既有标准控制台（`actuarial-study-console` v1.7.0、`macroeconomics-study-console` v2.4.0、`econometrics-study-console` v2.5.0）和 `course-study-console` 规范逐项排查差异并全面重构对齐；
+- 确认事项：`recitation.ts` ID 由 `101..711` 重排为连续 `1..77`；补强 Ch1–Ch7 与 `formulas.html` 讲义深度；继续**不生成 PDF 讲义**，且不修改原有 Obsidian 笔记 `金融市场学.md`；
+- 过程中用户追问“为什么第一版会出那么多错误”，要求如实复盘根因并沉淀入错题本。
+
+### 2. 核心技术实现与代码改动 (Implementation & Changes)
+- **数据层规范化**：
+  - [`src/data/recitation.ts`](file:///e:/workspace/financial-markets-study-console/src/data/recitation.ts)：77 道速记 ID 规范重排为连续 `1..77`，移除正文首行 `根据课件（...）`；
+  - [`src/data/homework.ts`](file:///e:/workspace/financial-markets-study-console/src/data/homework.ts) 与 [`src/data/examCalc.ts`](file:///e:/workspace/financial-markets-study-console/src/data/examCalc.ts)：提取 14 道作业与 17 道计算题首行 `根据课件（...）`，正文直接以 `*（一）...*` 起笔；
+  - [`src/data/pptRefs.ts`](file:///e:/workspace/financial-markets-study-console/src/data/pptRefs.ts)：补齐全部 8 张页码映射表（`RECITATION_PPT_REFS` 77、`HOMEWORK_PPT_REFS` 14、`TERM_PPT_REFS` 38、`CHOICE_PPT_REFS` 63、`MULTI_PPT_REFS` 35、`TF_PPT_REFS` 77、`CALC_PPT_REFS` 18、`ESSAY_PPT_REFS` 9），对齐 `stripTrailingPptTag()` 正则；
+  - [`src/data/chapters.ts`](file:///e:/workspace/financial-markets-study-console/src/data/chapters.ts) 与 [`src/data/index.ts`](file:///e:/workspace/financial-markets-study-console/src/data/index.ts)：补导出 `chaptersMeta`。
+- **五大核心组件回归精算母版**：
+  - [`src/components/RightSidebar.tsx`](file:///e:/workspace/financial-markets-study-console/src/components/RightSidebar.tsx)：恢复 747 行级三标签（`题号 | 大纲 | 名词`）、`w-80` 宽度、6 列实心蓝/绿/黄题号矩阵、7 章 37 节大纲进度树、38 条名词实时搜索与相关置顶、模考 6 大题跳转（`sec-terms`、`sec-choice`、`sec-multi`、`sec-tf`、`sec-calc`、`sec-essay`）；
+  - [`src/components/PracticeCanvas.tsx`](file:///e:/workspace/financial-markets-study-console/src/components/PracticeCanvas.tsx)：适配 6 大题型（`terms | choice | multi | tf | calc | essay`），全部 `data-active` 改为 `.is-active`，恢复 T2 耳签右统计（`已掌握 / 已收藏`）、`ClayQuestionNav` 5 图标（含绿眼显隐与沉浸按钮）、全 6 Tab 键盘快捷键（`←/→/J/K/Space/M/S/F`）、`stemMode` 试卷正文字体、L4 统一卡头（移除底部重复 `☆ 收藏`），并修复卡片与 `StylusOverlay` 去掉 `justify-between`（底栏改 `mt-auto`）实现真正 `0px` 题干位移；
+  - [`src/components/PracticePaperView.tsx`](file:///e:/workspace/financial-markets-study-console/src/components/PracticePaperView.tsx)：整卷模式支持 `tf` 与 `multi` 漏选计分（2/1/0），清除全部 `data-active`；
+  - [`src/components/MockExamCanvas.tsx`](file:///e:/workspace/financial-markets-study-console/src/components/MockExamCanvas.tsx)：回归单张连续 `.book-page` 实体试卷与全宽固定顶栏（大号倒计时 + `返回模考封面` + 绿色实心 `交卷评分`），精确对齐 6 个 `id="sec-*"` 锚点，并将内联 6 大题提示调整为 `hidden 2xl:flex` 避免 `1440px` 双侧栏下挤压右侧按钮；
+  - [`src/App.tsx`](file:///e:/workspace/financial-markets-study-console/src/App.tsx)：恢复 `React.lazy` 懒加载、`{!isImmersiveActive && <Header />}`（按 `F` 真隐藏顶栏）、`<main>` 单层滚动结构、6 Tab 独立索引持久化、当前章节筛选计数与 `LeftSidebar` 快捷筛选联动。
+- **Style 1 讲义深度与排版优化**：
+  - [`public/handbook/handbook-section.css`](file:///e:/workspace/financial-markets-study-console/public/handbook/handbook-section.css)：新增 `.spec-table td.nowrap` / `.num` 消除 `名词解释`、`20 分` 折行；
+  - [`public/handbook/handbook-annotations.css`](file:///e:/workspace/financial-markets-study-console/public/handbook/handbook-annotations.css)：独立页 `.hb-anno-fab` 从 `right: 256px` 调至 `right: 292px`，彻底消除与 `.hb-theme-fab` 的重叠；
+  - [`scripts/handbook_chapters_a.mjs`](file:///e:/workspace/financial-markets-study-console/scripts/handbook_chapters_a.mjs) & [`scripts/handbook_chapters_b.mjs`](file:///e:/workspace/financial-markets-study-console/scripts/handbook_chapters_b.mjs)：为 Ch1–Ch7 补足 `<h3>` 小节、`<aside class="intuition-note">`、`<details class="derivation" open>` 分步推导与 3–4 道例题；`formulas.html` 扩充至 23 条公式（`eq-key=16`, `eq-plain=7`）+ 符号速查表 + 计算器 4 大防错口诀。
+- **测试套件强化**：更新 [`tests/verifyData.ts`](file:///e:/workspace/financial-markets-study-console/tests/verifyData.ts)（新增 `recitation` `1..77` 与 `pptRefs` 覆盖检查）与 [`tests/verifyPracticeUI.tsx`](file:///e:/workspace/financial-markets-study-console/tests/verifyPracticeUI.tsx)（新增全站 `data-active===0`、`.is-active`、`RightSidebar` 三标签、模考 6 锚点匹配检查）。
+
+### 3. 遇到问题、根因分析与解决方案 (Issues, RCA & Fixes)
+1. **问题现象**：第一版 T2 耳签不凸起、筛选药丸全灰、`单题|整卷` 与 `考场` 激活不变色，右侧栏无大纲/名词/模考跳转，按 `F` 不隐藏顶栏。
+   - **根因 (RCA)**：第一版未在 `actuarial` 母版上增量适配，而是推倒重写了 5 个核心组件，丢失了 2,500+ 行标准实现，并凭记忆误把 `src/index.css` 的 `.is-active` 类写成无效的 `data-active="true"`（24 处）。
+   - **解法**：直接基于 `actuarial-study-console` v1.7.0 对应文件回归母版架构，仅保留金融市场学 6 题型（含 30 分判断与多选 2/1/0 漏选计分）与 `fm_*` 命名空间，全站清零 `data-active`。
+2. **问题现象**：SSR 测试捕获 `PracticeCanvas[multi]` 在已作答状态下首屏未显示 `选对/漏选`。
+   - **根因 (RCA)**：`pendingMultiKeys` 仅在 `useEffect` 中从 `multiAnswers` 同步，而 SSR（及切换瞬间首帧）不执行 `useEffect`。
+   - **解法**：用 `useState` 惰性初始化同步 `multiAnswers`/`choiceAnswers`/`tfAnswers`，渲染时优先读取 `submittedMultiKeys || pendingMultiKeys`。
+3. **问题现象**：真机 E2E 复测捕获 L4 题干展开解析后从 `88px` 移到 `73px`（`-15px`）；人工看图发现 `1440px` 模考顶栏右侧 `交卷评分` 被挤出可视区，独立 `formulas.html` 右下角 `划词 0` 与 `配色: ほぼ日手账` 重叠。
+   - **根因 (RCA)**：`StylusOverlay` 上残留 `justify-between` 导致高度变化时题干居中漂移；`MockExamCanvas` 顶栏 `lg:flex` 6 大题文字在双侧栏打开时占宽过多；`.hb-anno-fab` 未留足主题按钮宽度。
+   - **解法**：移除 `justify-between` 改用底栏 `mt-auto`；模考内联大题条改为 `hidden 2xl:flex`（`1440px` 由右侧栏承担跳转）；`.hb-anno-fab` 调至 `right: 292px`。复测后题干位移严格 `0px`（`before=73, after=73`），30/30 E2E 全绿。
+
+### 4. 架构与机制演进图 (Architectural Evolution Diagram)
+
+#### 4.1 母版对齐前后的核心组件边界图
+```mermaid
+flowchart LR
+    subgraph V1["v1.0.0 偏离状态（从零重写）"]
+        A1["App 634行<br/>无 lazy / F不藏Header"] --> R1["RightSidebar 197行<br/>仅简易列表"]
+        A1 --> P1["PracticeCanvas 968行<br/>data-active 失效 / 0快捷键"]
+        A1 --> M1["MockExamCanvas 943行<br/>碎卡片挡印章"]
+    end
+    subgraph V2["v1.1.0 对齐精算母版"]
+        A2["App 600+行<br/>React.lazy / 沉浸藏Header / 单层滚动"] --> R2["RightSidebar 500+行<br/>题号|大纲|名词 + 6列矩阵 + 6大题锚点"]
+        A2 --> P2["PracticeCanvas 950+行<br/>.is-active / 5图标导航 / 快捷键 / L4 0px位移"]
+        A2 --> M2["MockExamCanvas 750+行<br/>单张连续实体试卷 / 全宽顶栏 / 6精确sec-*锚点"]
+    end
+    V1 -.->|"回归母版增量适配"| V2
+```
+**机制解析**：重构后所有公共交互、视觉类名、容器层级与键盘行为均回到工作区统一基准；金融市场学差异化能力（30 分判断题、多选漏选得 1 分、6 大题 100 分模考）通过受控配置与单一数据源注入，彻底消除“重写丢规范”的问题。
+
+#### 4.2 L4 统一卡头零位移布局机制
+```mermaid
+flowchart TD
+    Card["article.book-page (flex flex-col min-h-300px)"] --> SO["StylusOverlay (flex-1 flex flex-col)"]
+    SO --> Row["L4 顶栏 (headerLeft + headerRightExtra + 批注)"]
+    SO --> Stem["题干与选项 (自然紧贴顶栏，非 justify-between)"]
+    SO --> Exp["条件渲染解析区 (向下生长)"]
+    SO --> Foot["底栏直达讲义 (mt-auto 沉底)"]
+```
+**机制解析**：此前使用 `justify-between` 会使短内容状态下题干被垂直撑开向下浮动，展开解析后突然上跳 `15px`。改为纯流式 `flex-col` 配合底栏 `mt-auto` 后，无论作答前、判错展开后还是点击 `重做本题`，题干相对卡片顶边严格锁定在 `73px`（位移 `0px`）。
+
+#### 4.3 模考双侧栏与锚点联动拓扑
+```mermaid
+sequenceDiagram
+    participant RS as RightSidebar (试卷大题跳转)
+    participant ME as MockExamCanvas (单张 .book-page)
+    RS->>ME: 点击「四、判断题 (15题·30分)」
+    ME->>ME: scrollIntoView(#sec-tf, block: 'start')
+    Note over ME: 1440px 顶栏隐藏冗余内联大题条 (hidden 2xl:flex)<br/>保留 [02:00:00] + [返回模考封面] + [交卷评分]
+```
+**机制解析**：`RightSidebar` 的 `EXAM_SECTIONS` 与 `MockExamCanvas` 的 6 个 `<section id="sec-*">` 保持 1:1 严格同名（修正了精算旧版 `sec-` 与 `section-` 不一致的隐患），在 `1440px` 双侧栏场景下把导航职责清晰交给右侧栏，彻底杜绝顶栏按钮被挤出屏幕。
+
+### 5. 优化改进与体验打磨 (Improvements & Enhancements)
+- `dist/` 恢复 `React.lazy` 代码分割（`index-DK_Dfnvn.js` 391.71 kB、`PracticeCanvas` 53.39 kB、`MockExamCanvas` 33.28 kB、`HandbookCanvas` 15.93 kB、`SyncModal` 13.71 kB）；
+- 刷题工具栏严格单行：`topDiff = 0px`、`scrollW = clientW = 776px`、全部按钮高度精准 `28px`；
+- `formulas.html` 扩充至 `eq-key = 16`、`eq-plain = 7`（合计 23 条独立公式）+ 符号速查表，独立页右下角 3 个 FAB 完全无重叠；
+- `ch5.html` 实测 `0 <canvas>`、`1` SVG 手写层、`h3 = 2`、`derivation = 1`、`examples = 3`、`420→1440px` 尾白 `105px < 120px`。
+
+### 6. 验证结果与可复现方法 (Verification & Reproduction)
+```powershell
+node scripts/build_handbook.mjs          # 10 sections + index.html (477,077 bytes)
+npx tsx scripts/export_review_md.ts      # 82,979 chars, 0 leftover \(/\), balanced $
+npx tsc --noEmit                         # 0 errors
+npx tsx tests/verifyData.ts              # ALL 48 DATA CHECKS PASSED
+npx tsx tests/verifyHomeworkHierarchy.ts # ALL 14 HOMEWORK HIERARCHY CHECKS PASSED
+npx tsx tests/verifyPracticeUI.tsx       # ALL 58 UI & SYNC SSR CHECKS PASSED
+node verify_suite.mjs                    # 10 passed, 0 failed
+npm run build                            # built in 8.12s (index-DK_Dfnvn.js)
+node scratch/e2e_v2.mjs                  # E2E SUMMARY: 30 passed, 0 failed
+```
+- 全部 6 张最新实机截图已通过人工肉眼复核并保存于 `docs/images/`。

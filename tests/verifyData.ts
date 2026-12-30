@@ -14,6 +14,7 @@ import {
   scoreMultiChoice,
   HANDBOOK_SECTIONS,
 } from '../src/data';
+import { RECITATION_PPT_REFS, HOMEWORK_PPT_REFS, CALC_PPT_REFS } from '../src/data/pptRefs';
 
 let pass = 0;
 function check(cond: boolean, msg: string) {
@@ -54,6 +55,30 @@ for (let ch = 1; ch <= 7; ch++) {
   const cnt = homeworkQuestions.filter((h) => h.chapterId === ch).length;
   check(cnt === 2, `Chapter ${ch} has exactly 2 homework items (got ${cnt})`);
 }
+
+// 2b. Recitation ID continuity (1..77) & pptRefs coverage & clean body opening
+check(
+  recitationQuestions.length === 77 && recitationQuestions.every((q, i) => q.id === i + 1),
+  `Recitation IDs are strictly continuous 1..77 (got ${recitationQuestions.length})`
+);
+check(
+  recitationQuestions.every((q) => Boolean(RECITATION_PPT_REFS[q.id])),
+  'RECITATION_PPT_REFS covers all 77 recitation items'
+);
+check(
+  homeworkQuestions.every((q) => Boolean(HOMEWORK_PPT_REFS[q.id])),
+  'HOMEWORK_PPT_REFS covers all 14 homework items'
+);
+check(
+  calculationQuestions.every((q) => Boolean(CALC_PPT_REFS[q.id])),
+  'CALC_PPT_REFS covers all 18 calculation items'
+);
+check(
+  recitationQuestions.every((q) => !/^根据课件/.test(q.content.trim())) &&
+    homeworkQuestions.every((q) => !/^根据课件/.test(q.answer.trim())) &&
+    calculationQuestions.every((q) => !/^根据课件/.test(q.sampleAnswer.trim())),
+  'Zero leading "根据课件" lines left inside recitation/homework/calc bodies'
+);
 
 // 3. Practice bank minimum coverage & source metadata hygiene
 const banks = [

@@ -1,5 +1,5 @@
 export * from './types';
-export { chapters } from './chapters';
+export { chapters, chaptersMeta } from './chapters';
 export { recitationQuestions } from './recitation';
 export { homeworkQuestions } from './homework';
 export { terminologyQuestions } from './terminology';

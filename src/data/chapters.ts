@@ -106,3 +106,6 @@ export const chapters: ChapterMeta[] = CHAPTER_BASE.map((ch) => {
     sections,
   };
 });
+
+export const chaptersMeta: ChapterMeta[] = chapters;
+export default chapters;

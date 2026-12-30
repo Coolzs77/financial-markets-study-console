@@ -21,6 +21,7 @@ import { RecitationCanvas } from '../src/components/RecitationCanvas';
 import { HomeworkCanvas } from '../src/components/HomeworkCanvas';
 import { HandbookCanvas } from '../src/components/HandbookCanvas';
 import { MockExamCanvas } from '../src/components/MockExamCanvas';
+import { RightSidebar } from '../src/components/RightSidebar';
 import { MathText } from '../src/components/common/MarkdownViewer';
 import { encodeSyncCode, decodeSyncCode, syncService } from '../src/services/syncService';
 
@@ -33,7 +34,7 @@ function check(cond: boolean, msg: string) {
 
 console.log('=== verifyPracticeUI.tsx ===');
 
-// 1. Zero native <select> and zero QuestionNoteModal across entire src/
+// 1. Zero native <select>, zero QuestionNoteModal, zero data-active across src/
 const srcFiles: string[] = [];
 function walk(dir: string) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -47,6 +48,8 @@ const selectHits = srcFiles.filter((f) => /<select\b/.test(fs.readFileSync(f, 'u
 check(selectHits.length === 0, `Zero native <select> elements across src/ (${selectHits.join(', ')})`);
 const noteModalHits = srcFiles.filter((f) => fs.readFileSync(f, 'utf-8').includes('QuestionNoteModal'));
 check(noteModalHits.length === 0, 'Zero QuestionNoteModal references across src/');
+const dataActiveHits = srcFiles.filter((f) => /data-active\s*=/.test(fs.readFileSync(f, 'utf-8')));
+check(dataActiveHits.length === 0, `Zero invalid data-active attributes across src/ (${dataActiveHits.join(', ')})`);
 
 // 2. Paper themes & Handbook themes count
 check(PAPER_THEMES.length === 9, `PAPER_THEMES.length === 9 (got ${PAPER_THEMES.length})`);
@@ -56,20 +59,17 @@ check(
 );
 check(HANDBOOK_THEMES.length === 5, `HANDBOOK_THEMES.length === 5 (got ${HANDBOOK_THEMES.length})`);
 
-// 3. PracticeCanvas SSR renders all 6 T2 tabs incl. 判断题 (tf) and 多选题 (multi)
+// 3. PracticeCanvas SSR renders all 6 aligned T2 tabs + .is-active + L4 + stats + zero duplicate star footer
 const noop = () => {};
 for (const tab of ['terms', 'choice', 'multi', 'tf', 'calc', 'essay'] as const) {
   const html = renderToStaticMarkup(
     <PracticeCanvas
-      activeTab={tab}
-      onChangeTab={noop}
-      chapters={chapters}
+      activePracticeTab={tab}
+      onPracticeTabChange={noop}
       selectedChapterId={null}
       onSelectChapter={noop}
-      currentIndex={0}
-      onJumpToIndex={noop}
       terms={terminologyQuestions}
-      choices={singleChoiceQuestions}
+      singleChoices={singleChoiceQuestions}
       multiChoices={multiChoiceQuestions}
       trueFalse={trueFalseQuestions}
       calculations={calculationQuestions}
@@ -113,10 +113,15 @@ for (const tab of ['terms', 'choice', 'multi', 'tf', 'calc', 'essay'] as const) 
       onSetTfAnswer={noop}
       onClearTfAnswer={noop}
       onClearAllTfAnswers={noop}
+      isImmersive={false}
+      onToggleImmersive={noop}
+      onOpenHandbook={noop}
     />
   );
-  check(html.includes('paper-t2-tab'), `PracticeCanvas[${tab}] renders T2 folder tabs`);
-  check(html.includes('判断题') && html.includes('30分'), `PracticeCanvas[${tab}] shows 判断题 30分 tab`);
+  check(html.includes('paper-t2-tab is-active'), `PracticeCanvas[${tab}] uses .paper-t2-tab.is-active`);
+  check(html.includes('paper-btn paper-btn-compact is-active'), `PracticeCanvas[${tab}] uses .paper-btn.is-active`);
+  check(html.includes('paper-seg-item is-active'), `PracticeCanvas[${tab}] uses .paper-seg-item.is-active`);
+  check(html.includes('已掌握:') && html.includes('已收藏:'), `PracticeCanvas[${tab}] renders T2 right stats`);
   check(html.includes('data-stylus-toolbar="true"'), `PracticeCanvas[${tab}] renders L4 StylusOverlay toolbar`);
   if (tab === 'tf') {
     check(html.includes('错 3 次') && html.includes('重做本题'), 'PracticeCanvas[tf] displays 错 N 次 & 重做本题 in L4 bar');
@@ -126,7 +131,76 @@ for (const tab of ['terms', 'choice', 'multi', 'tf', 'calc', 'essay'] as const) 
   }
 }
 
-// 4. Recitation default unmasked + filterPills above ClayQuestionNav
+// 4. RightSidebar renders 3 tabs + exam 6-section anchors
+const rsPracticeHtml = renderToStaticMarkup(
+  <RightSidebar
+    currentMode="practice"
+    recitationQuestions={recitationQuestions}
+    currentRecitationQuestionId={1}
+    onSelectRecitationQuestionId={noop}
+    memorizedList={[]}
+    starredList={[]}
+    homeworkQuestions={homeworkQuestions}
+    currentHomeworkQuestionId={1}
+    onSelectHomeworkQuestionId={noop}
+    homeworkCompletedList={[]}
+    selectedHomeworkChapter={null}
+    onSelectHomeworkChapter={noop}
+    terminologyList={terminologyQuestions}
+    currentTermId={1}
+    onSelectTermId={noop}
+    termMemorizedList={[]}
+    practiceTab="tf"
+    tfCount={trueFalseQuestions.length}
+    chapters={chapters}
+  />
+);
+check(
+  rsPracticeHtml.includes('题号') && rsPracticeHtml.includes('大纲') && rsPracticeHtml.includes('名词'),
+  'RightSidebar renders 题号 / 大纲 / 名词 3 tabs'
+);
+check(rsPracticeHtml.includes('grid-cols-6'), 'RightSidebar uses 6-column matrix grid');
+
+const rsExamHtml = renderToStaticMarkup(
+  <RightSidebar
+    currentMode="exam"
+    recitationQuestions={recitationQuestions}
+    currentRecitationQuestionId={1}
+    onSelectRecitationQuestionId={noop}
+    memorizedList={[]}
+    starredList={[]}
+    homeworkQuestions={homeworkQuestions}
+    currentHomeworkQuestionId={1}
+    onSelectHomeworkQuestionId={noop}
+    homeworkCompletedList={[]}
+    selectedHomeworkChapter={null}
+    onSelectHomeworkChapter={noop}
+    terminologyList={terminologyQuestions}
+    currentTermId={1}
+    onSelectTermId={noop}
+    termMemorizedList={[]}
+    chapters={chapters}
+  />
+);
+check(
+  rsExamHtml.includes('试卷大题跳转') &&
+    rsExamHtml.includes('四、判断题') &&
+    rsExamHtml.includes('15题 · 30分'),
+  'RightSidebar[exam] renders 6-section jump list incl. 30pt TF'
+);
+
+// 5. MockExamCanvas source contains single .book-page and exact 6 sec-* anchors matching RightSidebar
+const mockSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/MockExamCanvas.tsx'), 'utf-8');
+for (const anchor of ['sec-terms', 'sec-choice', 'sec-multi', 'sec-tf', 'sec-calc', 'sec-essay']) {
+  check(mockSrc.includes(`id="${anchor}"`), `MockExamCanvas defines id="${anchor}" matching RightSidebar`);
+}
+const mockHtml = renderToStaticMarkup(<MockExamCanvas />);
+check(
+  mockHtml.includes('15题 · 30分') && mockHtml.includes('满分 100 分') && mockHtml.includes('生成试卷'),
+  'MockExamCanvas cover reflects 100-pt 6-section blueprint'
+);
+
+// 6. Recitation default unmasked + Homework 直达讲义 + clean opening
 const recHtml = renderToStaticMarkup(
   <RecitationCanvas
     questions={recitationQuestions}
@@ -148,8 +222,8 @@ const recHtml = renderToStaticMarkup(
 );
 check(!recHtml.includes('data-masked="true"'), 'RecitationCanvas defaults to unmasked (0 data-masked)');
 check(!recHtml.includes('repeating-linear-gradient'), 'RecitationCanvas has 0 diagonal-striped masking tape');
+check(recHtml.includes('第1章课件 p3') && !recHtml.includes('101.'), 'RecitationCanvas shows 1. + (第1章课件 p3)');
 
-// 5. Homework renders cleanly
 const hwHtml = renderToStaticMarkup(
   <HomeworkCanvas
     questions={homeworkQuestions}
@@ -169,16 +243,12 @@ const hwHtml = renderToStaticMarkup(
 );
 check(hwHtml.includes('直达讲义'), 'HomeworkCanvas renders borderless 直达讲义 link');
 
-// 6. HandbookCanvas SSR check
+// 7. HandbookCanvas SSR check
 const hbHtml = renderToStaticMarkup(
   <HandbookCanvas anchor="ch1" paperTheme="ivory" fontTheme="system" fontSize={17} />
 );
 check(hbHtml.includes('切换讲义主题') || hbHtml.includes('主题'), 'HandbookCanvas renders theme switcher');
 check(hbHtml.includes('打开划词批注清单') || hbHtml.includes('划词'), 'HandbookCanvas renders 划词 drawer trigger');
-
-// 7. MockExamCanvas cover SSR check
-const mockHtml = renderToStaticMarkup(<MockExamCanvas />);
-check(mockHtml.includes('15 题') && mockHtml.includes('30 分') && mockHtml.includes('100 分'), 'MockExamCanvas cover reflects 100-pt 6-section blueprint');
 
 // 8. MathText inline bold check
 const boldHtml = renderToStaticMarkup(<MathText text="核心为**直接融资与间接融资**。" />);
@@ -186,8 +256,8 @@ check(/<strong[^>]*>直接融资与间接融资<\/strong>/.test(boldHtml), 'Math
 
 // 9. Cloud sync round-trip including tf & multi fields
 const sampleState = {
-  memorized: [101, 102],
-  starred: [101],
+  memorized: [1, 2],
+  starred: [1],
   homeworkCompleted: [1],
   termMemorized: [1, 2],
   tfMemorized: [1, 5],

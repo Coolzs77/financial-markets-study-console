@@ -1,6 +1,6 @@
 # 《金融市场学》期末复习控制台
 
-![Version](https://img.shields.io/badge/version-1.0.0-0284c7)
+![Version](https://img.shields.io/badge/version-1.1.0-0284c7)
 ![Updated](https://img.shields.io/badge/updated-2026--12--30-059669)
 ![Stack](https://img.shields.io/badge/stack-React%2018%20%7C%20Vite%206%20%7C%20TypeScript%20%7C%20KaTeX-4f46e5)
 ![Scope](https://img.shields.io/badge/scope-Ch1--Ch7%20(排除Ch8)-d97706)
@@ -8,7 +8,7 @@
 基于彭艳玲老师授课课件（`ch0`–`ch7`，共 365 页）与课堂划重点笔记整理的纯前端期末复习控制台与零基础分章讲义。**考纲明确排除第 8 章《利率的决定》，全站已严格隔离该章内容**。
 
 - 在线访问：https://coolzs77.github.io/financial-markets-study-console/
-- 离线单文件汇总：[`docs/金融市场学_期末复习全书汇总.md`](docs/金融市场学_期末复习全书汇总.md)（共 84,805 字，已同步备份至 Obsidian 目录且未改动原有笔记 `金融市场学.md`）
+- 离线单文件汇总：[`docs/金融市场学_期末复习全书汇总.md`](docs/金融市场学_期末复习全书汇总.md)（共 82,979 字，已同步备份至 Obsidian 目录且未改动原有笔记 `金融市场学.md`）
 
 ## 系统架构与数据流
 
@@ -50,6 +50,9 @@ flowchart LR
 ### Style 1 零基础分章讲义（5 套正交主题 + 划词眉批 + 纯 SVG 手写层）
 ![分章讲义桌面端](docs/images/handbook-style1-desktop.png)
 
+### 高频计算公式与符号速查表（`formulas.html`）
+![公式速查桌面端](docs/images/handbook-formulas-desktop.png)
+
 ### 移动端适配（375×812）
 ![移动端375](docs/images/mobile-375.png)
 
@@ -89,4 +92,5 @@ npm run deploy
 
 | 版本 | 日期 | 主要变更 |
 | :--- | :--- | :--- |
+| `v1.1.0` | 2026-12-30 | 全面对齐标准控制台母版（精算 v1.7.0 / 宏观 v2.4.0）：修复 24 处无效 `data-active` 为 `.is-active`；重构 `App.tsx` / `RightSidebar.tsx`（三标签+6列矩阵+模考6大题锚点）/ `PracticeCanvas.tsx`（T2统计+5图标导航+全快捷键+L4 0px位移）/ `PracticePaperView.tsx` / `MockExamCanvas.tsx`（单张连续实体试卷+全宽顶栏）；速记 ID 重排为 `1..77` 并补齐 `pptRefs.ts`（清理正文首行出处）；补强 Ch1–Ch7 `<h3>`/推导块/例题与 `formulas.html` 23 条公式及符号表；修复 `1440px` 模考顶栏挤压、独立讲义 FAB 重叠及 `justify-between` 题干位移；真机 Chrome E2E 30/30 通过。 |
 | `v1.0.0` | 2026-12-30 | 首发上线：完成 ch0–ch7 全量抽取与例题验算、331 项单一数据源题库、判断题一等支持与多选题漏选计分、100 分全真模考、10 节 Style 1 分章静态讲义及自动化/真机双端验收。 |
